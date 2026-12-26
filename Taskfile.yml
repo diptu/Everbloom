@@ -1,0 +1,597 @@
+version: '3'
+
+# ============================================================
+# EVERBLOOM — PROJECT AUTOMATION
+# ============================================================
+
+vars:
+  PROJECT_NAME: everbloom
+  PYTHON_VERSION: '3.11'
+  SRC_DIR: src/everbloom
+  TEST_DIR: tests
+  DATA_DIR: data
+  EXPERIMENT_DIR: experiments
+  PROJECT_DIR: projects
+  NOTEBOOK_DIR: notebooks
+  ARTICLE_DIR: articles
+  PAPER_DIR: papers
+
+  # Quality thresholds
+  COVERAGE_MIN: '85'
+
+  # Configurable experiment target
+  EXPERIMENT: experiments/supervised/linear_regression/run.py
+  CONFIG: experiments/supervised/linear_regression/configs/baseline.yaml
+
+  # Configurable project target
+  PROJECT: projects/house_price_prediction/run.py
+
+  # Configurable data downloader
+  DATA_SCRIPT: scripts/download_data.py
+
+  # Python tooling
+  UV: uv
+  PYTHON: '{{.UV}} run python'
+
+  # Common directories
+  QUALITY_TOOLS:
+    - ruff
+    - mypy
+    - pylint
+
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+  PYTHONUNBUFFERED: '1'
+
+silent: false
+
+# ============================================================
+# DEFAULT TASK
+# ============================================================
+
+tasks:
+
+  default:
+    desc: Display available project commands
+    cmds:
+      - task --list-all
+
+  # ==========================================================
+  # 1. PROJECT INITIALIZATION
+  # ==========================================================
+
+  init:
+    desc: Initialize Everbloom as a UV Python library
+    preconditions:
+      - sh: command -v uv
+        msg: 'UV is required. Install it from https://docs.astral.sh/uv/'
+    cmds:
+      - |
+        if [ ! -f pyproject.toml ]; then
+          uv init \
+            --lib \
+            --name {{.PROJECT_NAME}} \
+            --python {{.PYTHON_VERSION}}
+        fi
+      - uv python pin {{.PYTHON_VERSION}}
+      - uv lock
+    status:
+      - test -f pyproject.toml
+
+  scaffold:
+    desc: Create the complete Everbloom directory structure
+    cmds:
+      - |
+        set -eu
+
+        # Source code
+        mkdir -p \
+          src/everbloom/common \
+          src/everbloom/supervised/linear_regression/numpy \
+          src/everbloom/supervised/linear_regression/keras \
+          src/everbloom/supervised/linear_regression/pytorch \
+          src/everbloom/supervised/logistic_regression \
+          src/everbloom/supervised/decision_tree \
+          src/everbloom/unsupervised/kmeans \
+          src/everbloom/unsupervised/pca \
+          src/everbloom/deep_learning/ann \
+          src/everbloom/deep_learning/cnn \
+          src/everbloom/deep_learning/rnn \
+          src/everbloom/deep_learning/lstm \
+          src/everbloom/deep_learning/transformer
+
+        # Notebooks
+        mkdir -p \
+          notebooks/supervised/linear_regression \
+          notebooks/unsupervised \
+          notebooks/deep_learning
+
+        # Experiments
+        mkdir -p \
+          experiments/supervised/linear_regression/configs \
+          experiments/supervised/linear_regression/results
+
+        # Projects
+        mkdir -p projects/house_price_prediction
+
+        # Research papers
+        mkdir -p papers/deep_learning/lstm
+
+        # Articles
+        mkdir -p articles/supervised
+
+        # Dataset directories
+        mkdir -p data/raw data/processed
+
+        # Tests
+        mkdir -p \
+          tests/unit/supervised/linear_regression \
+          tests/integration \
+          tests/parity
+
+        # Documentation
+        mkdir -p \
+          docs/templates \
+          docs/assets/images
+
+        # GitHub
+        mkdir -p \
+          .github/workflows \
+          .github/ISSUE_TEMPLATE
+
+        # Scripts
+        mkdir -p scripts
+
+        # Python package initialization files
+        for dir in \
+          src/everbloom \
+          src/everbloom/common \
+          src/everbloom/supervised \
+          src/everbloom/supervised/linear_regression \
+          src/everbloom/supervised/linear_regression/numpy \
+          src/everbloom/supervised/linear_regression/keras \
+          src/everbloom/supervised/linear_regression/pytorch \
+          src/everbloom/supervised/logistic_regression \
+          src/everbloom/supervised/decision_tree \
+          src/everbloom/unsupervised \
+          src/everbloom/unsupervised/kmeans \
+          src/everbloom/unsupervised/pca \
+          src/everbloom/deep_learning \
+          src/everbloom/deep_learning/ann \
+          src/everbloom/deep_learning/cnn \
+          src/everbloom/deep_learning/rnn \
+          src/everbloom/deep_learning/lstm \
+          src/everbloom/deep_learning/transformer
+        do
+          touch "$dir/__init__.py"
+        done
+
+        # Python implementation files
+        touch \
+          src/everbloom/common/metrics.py \
+          src/everbloom/common/preprocessing.py \
+          src/everbloom/common/reproducibility.py \
+          src/everbloom/supervised/linear_regression/numpy/model.py \
+          src/everbloom/supervised/linear_regression/keras/model.py \
+          src/everbloom/supervised/linear_regression/pytorch/model.py
+
+        # Notebook entry points
+        touch \
+          notebooks/index.qmd \
+          notebooks/supervised/linear_regression/01_math.qmd \
+          notebooks/supervised/linear_regression/02_numpy.qmd \
+          notebooks/supervised/linear_regression/03_framework_comparison.qmd
+
+        # Experiment files
+        touch \
+          experiments/index.qmd \
+          experiments/supervised/linear_regression/README.md \
+          experiments/supervised/linear_regression/configs/baseline.yaml \
+          experiments/supervised/linear_regression/run.py \
+          experiments/supervised/linear_regression/results/metrics.csv
+
+        # Project files
+        touch \
+          projects/index.qmd \
+          projects/house_price_prediction/README.md \
+          projects/house_price_prediction/run.py \
+          projects/house_price_prediction/report.qmd
+
+        # Paper files
+        touch \
+          papers/index.qmd \
+          papers/deep_learning/lstm/notes.qmd \
+          papers/deep_learning/lstm/reproduction.md
+
+        # Article files
+        touch \
+          articles/index.qmd \
+          articles/supervised/linear-regression-from-scratch.qmd
+
+        # Data documentation
+        touch data/README.md
+
+        # Test files
+        touch \
+          tests/unit/supervised/linear_regression/test_numpy.py \
+          tests/unit/supervised/linear_regression/test_keras.py \
+          tests/unit/supervised/linear_regression/test_pytorch.py \
+          tests/parity/test_linear_regression.py
+
+        # Documentation templates
+        touch \
+          docs/templates/algorithm.qmd \
+          docs/templates/paper-reproduction.md \
+          docs/templates/project.md \
+          docs/assets/styles.css
+
+        # Root documentation and configuration
+        touch \
+          README.md \
+          ROADMAP.md \
+          LICENSE \
+          .pre-commit-config.yaml \
+          .gitignore \
+          _quarto.yml \
+          index.qmd
+
+        # GitHub workflows
+        touch \
+          .github/workflows/ci.yml \
+          .github/workflows/publish.yml
+
+        # Data utilities
+        touch scripts/download_data.py
+
+        echo "Everbloom directory structure created."
+
+  setup:
+    desc: Bootstrap the complete Everbloom development environment
+    cmds:
+      - task: init
+      - task: scaffold
+      - task: dev:install
+      - task: hooks:install
+      - task: info
+
+  # ==========================================================
+  # 2. UV DEPENDENCY MANAGEMENT
+  # ==========================================================
+
+  sync:
+    desc: Synchronize dependencies using the lockfile
+    cmds:
+      - uv sync --locked
+
+  lock:
+    desc: Resolve and update the UV lockfile
+    cmds:
+      - uv lock
+
+  update:
+    desc: Update all dependencies within declared constraints
+    cmds:
+      - uv lock --upgrade
+      - uv sync --locked
+
+  add:
+    desc: Add a production dependency (usage task add -- PACKAGE=...)
+    requires:
+      vars: [PACKAGE]
+    cmds:
+      - uv add "{{.PACKAGE}}"
+
+  add:dev:
+    desc: Add a development dependency (usage task add:dev -- PACKAGE=...)
+    requires:
+      vars: [PACKAGE]
+    cmds:
+      - uv add --dev "{{.PACKAGE}}"
+
+  remove:
+    desc: Remove a dependency (usage task remove -- PACKAGE=...)
+    requires:
+      vars: [PACKAGE]
+    cmds:
+      - uv remove "{{.PACKAGE}}"
+
+  python:
+    desc: Show the active Python and UV versions
+    cmds:
+      - uv --version
+      - uv python find
+      - uv run python --version
+
+  # ==========================================================
+  # 3. DEVELOPMENT DEPENDENCIES
+  # ==========================================================
+
+  dev:install:
+    desc: Install development and quality assurance dependencies
+    cmds:
+      - |
+        uv add --dev \
+          ruff \
+          mypy \
+          pylint \
+          pytest \
+          pytest-cov \
+          pytest-xdist \
+          pre-commit \
+          pyyaml
+      - uv sync
+
+  dev:check:
+    desc: Verify development tooling
+    cmds:
+      - uv run ruff --version
+      - uv run mypy --version
+      - uv run pylint --version
+      - uv run pytest --version
+      - uv run pre-commit --version
+
+  # ==========================================================
+  # 4. CODE FORMATTING
+  # ==========================================================
+
+  format:
+    desc: Format Python source and tests
+    cmds:
+      - uv run ruff format src tests experiments projects scripts
+
+  format:check:
+    desc: Check Python formatting without modifying files
+    cmds:
+      - uv run ruff format --check src tests experiments projects scripts
+
+  lint:
+    desc: Run Ruff lint checks
+    cmds:
+      - uv run ruff check src tests experiments projects scripts
+
+  lint:fix:
+    desc: Automatically fix supported Ruff violations
+    cmds:
+      - uv run ruff check --fix src tests experiments projects scripts
+
+  typecheck:
+    desc: Run static type checking with mypy
+    cmds:
+      - uv run mypy src
+
+  pylint:
+    desc: Run Pylint on the source package
+    cmds:
+      - uv run pylint src/everbloom
+
+  quality:
+    desc: Run all code quality checks
+    cmds:
+      - task: format:check
+      - task: lint
+      - task: typecheck
+      - task: pylint
+
+  # ==========================================================
+  # 5. TESTING
+  # ==========================================================
+
+  test:
+    desc: Run the complete test suite
+    cmds:
+      - uv run pytest {{.TEST_DIR}} -v
+
+  test:unit:
+    desc: Run unit tests
+    cmds:
+      - uv run pytest tests/unit -v
+
+  test:integration:
+    desc: Run integration tests
+    cmds:
+      - uv run pytest tests/integration -v
+
+  test:parity:
+    desc: Run framework parity tests
+    cmds:
+      - uv run pytest tests/parity -v
+
+  test:coverage:
+    desc: Run tests with coverage reporting
+    cmds:
+      - |
+        uv run pytest \
+          {{.TEST_DIR}} \
+          --cov={{.SRC_DIR}} \
+          --cov-report=term-missing \
+          --cov-report=html \
+          --cov-fail-under={{.COVERAGE_MIN}}
+
+  test:parallel:
+    desc: Run tests using multiple workers
+    cmds:
+      - uv run pytest {{.TEST_DIR}} -n auto
+
+  # ==========================================================
+  # 6. PRE-COMMIT
+  # ==========================================================
+
+  hooks:install:
+    desc: Install Git pre-commit hooks
+    cmds:
+      - uv run pre-commit install
+
+  hooks:run:
+    desc: Run all pre-commit hooks against the repository
+    cmds:
+      - uv run pre-commit run --all-files
+
+  hooks:update:
+    desc: Update pre-commit hook versions
+    cmds:
+      - uv run pre-commit autoupdate
+
+  # ==========================================================
+  # 7. QUARTO DOCUMENTATION
+  # ==========================================================
+
+  quarto:check:
+    desc: Verify Quarto installation
+    preconditions:
+      - sh: command -v quarto
+        msg: 'Quarto CLI is required. Install it from https://quarto.org/'
+    cmds:
+      - quarto check
+
+  quarto:preview:
+    desc: Start the Quarto development server
+    deps:
+      - quarto:check
+    cmds:
+      - quarto preview
+
+  quarto:build:
+    desc: Render the complete Quarto website
+    deps:
+      - quarto:check
+    cmds:
+      - quarto render
+
+  quarto:clean:
+    desc: Remove Quarto generated artifacts
+    cmds:
+      - quarto clean
+
+  # ==========================================================
+  # 8. EXPERIMENT MANAGEMENT
+  # ==========================================================
+
+  experiment:
+    desc: Run an ML experiment
+    requires:
+      vars: [EXPERIMENT]
+    preconditions:
+      - sh: test -f "{{.EXPERIMENT}}"
+        msg: 'Experiment script does not exist.'
+    cmds:
+      - uv run python "{{.EXPERIMENT}}"
+
+  experiment:linear-regression:
+    desc: Run the baseline linear regression experiment
+    cmds:
+      - uv run python experiments/supervised/linear_regression/run.py
+
+  # ==========================================================
+  # 9. PROJECT MANAGEMENT
+  # ==========================================================
+
+  project:
+    desc: Run an ML project
+    requires:
+      vars: [PROJECT]
+    preconditions:
+      - sh: test -f "{{.PROJECT}}"
+        msg: 'Project script does not exist.'
+    cmds:
+      - uv run python "{{.PROJECT}}"
+
+  project:house-price:
+    desc: Run the house price prediction project
+    cmds:
+      - uv run python projects/house_price_prediction/run.py
+
+  # ==========================================================
+  # 10. DATA MANAGEMENT
+  # ==========================================================
+
+  data:download:
+    desc: Execute the dataset downloader
+    preconditions:
+      - sh: test -f "{{.DATA_SCRIPT}}"
+        msg: 'Dataset download script does not exist.'
+    cmds:
+      - uv run python "{{.DATA_SCRIPT}}"
+
+  data:tree:
+    desc: Display the dataset directory structure
+    cmds:
+      - tree -L 3 {{.DATA_DIR}}
+
+  # ==========================================================
+  # 11. REPRODUCIBILITY
+  # ==========================================================
+
+  reproducibility:
+    desc: Run reproducibility checks
+    cmds:
+      - uv run python -c "import random; import numpy as np; random.seed(42); np.random.seed(42); print('Seed initialization successful.')"
+
+  # ==========================================================
+  # 12. CI/CD
+  # ==========================================================
+
+  ci:
+    desc: Execute the complete local CI pipeline
+    cmds:
+      - task: sync
+      - task: quality
+      - task: test:coverage
+
+  pre-publish:
+    desc: Validate project before publishing documentation
+    cmds:
+      - task: ci
+      - task: quarto:build
+
+  # ==========================================================
+  # 13. MAINTENANCE
+  # ==========================================================
+
+  clean:
+    desc: Remove generated Python and test artifacts
+    cmds:
+      - |
+        set -eu
+
+        find . -type d \( \
+          -name __pycache__ \
+          -o -name .pytest_cache \
+          -o -name .mypy_cache \
+          -o -name .ruff_cache \
+          -o -name .pylint.d \
+        \) -prune -exec rm -rf {} +
+
+        find . -type f \( \
+          -name '*.pyc' \
+          -o -name '*.pyo' \
+        \) -delete
+
+        rm -rf htmlcov .coverage .coverage.*
+
+        echo "Generated artifacts cleaned."
+
+  clean:all:
+    desc: Remove generated artifacts including Quarto output
+    cmds:
+      - task: clean
+      - task: quarto:clean
+
+  # ==========================================================
+  # 14. PROJECT INFORMATION
+  # ==========================================================
+
+  info:
+    desc: Display project environment information
+    cmds:
+      - echo "=================================="
+      - echo " EVERBLOOM — ML LEARNING PLATFORM"
+      - echo "=================================="
+      - echo "Python:"
+      - uv run python --version
+      - echo "UV:"
+      - uv --version
+      - echo "Git:"
+      - git --version
+      - echo "Project:"
+      - pwd
+      - echo "=================================="

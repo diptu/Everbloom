@@ -1,0 +1,37 @@
+project:
+  type: website
+  output-dir: _site
+  render:
+    - index.qmd
+    - notebooks/**/*.qmd
+    - experiments/**/*.qmd
+    - projects/**/*.qmd
+    - papers/**/*.qmd
+    - articles/**/*.qmd
+
+website:
+  title: Everbloom
+  navbar:
+    left:
+      - href: index.qmd
+        text: Home
+      - href: notebooks/index.qmd
+        text: Notebooks
+      - href: experiments/index.qmd
+        text: Experiments
+      - href: projects/index.qmd
+        text: Projects
+      - href: papers/index.qmd
+        text: Papers
+      - href: articles/index.qmd
+        text: Articles
+
+bibliography: articles/references.bib
+
+format:
+  html:
+    theme: cosmo
+    toc: true
+    css: docs/assets/styles.css
+
+jupyter: python3

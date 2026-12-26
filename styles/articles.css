@@ -1,0 +1,224 @@
+/* Everbloom — Articles page */
+
+#quarto-content:has(.eb-articles) {
+  display: block;
+  padding: 0;
+}
+
+#quarto-content:has(.eb-articles) #quarto-document-content {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+#quarto-content:has(.eb-articles) .quarto-title-block {
+  display: none;
+}
+
+.eb-articles {
+  --eb-ink: #142b46;
+  --eb-muted: #526477;
+  --eb-green: #087b68;
+  --eb-border: #dce4eb;
+  background: #fafbfc;
+  color: var(--eb-ink);
+  padding-bottom: 3rem;
+}
+
+.eb-articles .eb-wrap {
+  width: min(1440px, 94%);
+  max-width: none;
+  margin-inline: auto;
+}
+
+/* Hero */
+
+.eb-articles .eb-hero {
+  padding: clamp(2.5rem, 5vw, 5rem) 0;
+  background:
+    radial-gradient(ellipse at 90% 110%, #a7d9c4, transparent 38%),
+    linear-gradient(110deg, #e0f3eb, #e4f2f8 65%, #d6eddf);
+}
+
+.eb-articles .eb-eyebrow {
+  color: var(--eb-green);
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .16em;
+}
+
+.eb-articles .eb-hero h1 {
+  font: bold clamp(3.5rem, 6vw, 5rem)/1.1 Georgia, serif;
+  color: var(--eb-ink);
+  margin: .5rem 0 1rem;
+}
+
+.eb-articles .eb-hero p {
+  max-width: 700px;
+  margin: 0;
+  font-size: 1.15rem;
+  color: var(--eb-ink);
+}
+
+/* Topic filters */
+
+.eb-articles .eb-content {
+  padding-top: 1.5rem;
+}
+
+.eb-articles .eb-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  padding-bottom: 1.4rem;
+  border-bottom: 1px solid var(--eb-border);
+}
+
+.eb-articles .eb-filters button {
+  appearance: none;
+  border: 1px solid #cbd6e0;
+  border-radius: 999px;
+  background: white;
+  color: var(--eb-ink);
+  padding: .65rem 1.2rem;
+  font: inherit;
+  cursor: pointer;
+}
+
+.eb-articles .eb-filters button[aria-pressed="true"] {
+  background: var(--eb-green);
+  border-color: var(--eb-green);
+  color: white;
+}
+
+.eb-articles .eb-content h2 {
+  font: bold clamp(1.8rem, 3vw, 2.5rem)/1.2 Georgia, serif;
+  color: var(--eb-ink);
+  border: 0;
+  margin: 1.8rem 0 1.2rem;
+  padding: 0;
+}
+
+/* Article cards */
+
+.eb-articles .eb-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.eb-articles a.eb-card,
+.eb-articles a.eb-card:hover,
+.eb-articles a.eb-card:visited {
+  display: flex;
+  align-items: stretch;
+  gap: 1.25rem;
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid var(--eb-border);
+  border-radius: 16px;
+  background: white;
+  color: var(--eb-ink);
+  text-decoration: none;
+  box-shadow: 0 3px 12px rgb(20 44 69 / 5%);
+}
+
+.eb-articles .eb-card[hidden] {
+  display: none !important;
+}
+
+.eb-articles .eb-thumb {
+  flex: 0 0 32%;
+  min-width: 0;
+  min-height: 150px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+}
+
+.eb-articles .eb-blue {
+  background: #deeffb;
+}
+
+.eb-articles .eb-lilac {
+  background: #ede6fa;
+}
+
+.eb-articles .eb-thumb svg {
+  display: block;
+  width: 85%;
+  height: auto;
+  max-width: 180px;
+  max-height: 150px;
+}
+
+.eb-articles .eb-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.eb-articles .eb-tag {
+  border-radius: 999px;
+  padding: .3rem .7rem;
+  background: #dceefa;
+  color: #175788;
+  font-size: .8rem;
+}
+
+.eb-articles .eb-tag-dl {
+  background: #ede4fa;
+  color: #6243a0;
+}
+
+.eb-articles .eb-body h3 {
+  font: bold 1.5rem/1.2 Georgia, serif;
+  color: var(--eb-ink);
+  margin: .7rem 0 .4rem;
+}
+
+.eb-articles .eb-body p {
+  color: var(--eb-muted);
+  line-height: 1.5;
+  margin: 0 0 .8rem;
+}
+
+.eb-articles .eb-body small {
+  width: 100%;
+  margin-top: auto;
+  color: var(--eb-muted);
+}
+
+.eb-articles .eb-body small span {
+  float: right;
+}
+
+.eb-articles a.eb-card:focus-visible,
+.eb-articles .eb-filters button:focus-visible {
+  outline: 3px solid var(--eb-green);
+  outline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+  .eb-articles .eb-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .eb-articles a.eb-card {
+    flex-direction: column;
+  }
+
+  .eb-articles .eb-thumb {
+    flex-basis: auto;
+    min-height: 110px;
+  }
+}
+
+.eb-articles .eb-card[hidden] {
+  display: none !important;
+}

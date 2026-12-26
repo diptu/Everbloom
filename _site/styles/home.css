@@ -1,0 +1,123 @@
+.eb-home {
+  --eb-green: #176b43;
+  color: #202622;
+}
+
+.eb-home-hero {
+  min-height: 410px;
+  display: flex;
+  align-items: center;
+  padding: 48px max(6vw, 24px);
+  color: white;
+  background:
+    linear-gradient(90deg, #0a2118 0%, #0a2118e8 30%,
+      #0a211800 72%),
+    url("assets/everbloom-hero-crop.webp") right center / auto 100% no-repeat,
+    #0a2118;
+}
+
+.eb-home-intro { max-width: 620px; }
+
+.eb-home h1, .eb-home h2, .eb-home h3,
+.eb-home-motto, .eb-home-quote {
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.eb-home h1 {
+  color: white;
+  font-size: clamp(3.5rem, 6vw, 6rem);
+  line-height: 1;
+  margin: 0 0 12px;
+}
+
+.eb-home-motto {
+  font-size: clamp(1.5rem, 2.5vw, 2.4rem);
+  margin: 0 0 20px;
+}
+
+.eb-home-motto span { color: #73c98e; padding: 0 8px; }
+
+.eb-home-description {
+  max-width: 620px;
+  font-size: 1.15rem;
+  line-height: 1.5;
+}
+
+.eb-home-button {
+  display: inline-block;
+  padding: 13px 24px;
+  border-radius: 40px;
+  background: var(--eb-green);
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.eb-home-button:hover { background: #218353; color: white; }
+
+.eb-journey { padding: 30px max(2.5vw, 20px); }
+
+.eb-journey h2 {
+  border-left: 5px solid var(--eb-green);
+  padding-left: 16px;
+  margin: 0 0 24px;
+  font-size: 2.4rem;
+}
+
+.eb-journey-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.eb-journey-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 20px 14px;
+  border: 1px solid #dce2df;
+  border-radius: 12px;
+  color: #202622;
+  text-decoration: none;
+  background: var(--card-bg, #f5f8f5);
+}
+
+.eb-notebooks { --card-bg: #f1f7fc; }
+.eb-experiments { --card-bg: #eff8f5; }
+.eb-projects { --card-bg: #fcf7ed; }
+.eb-papers { --card-bg: #f5f2fa; }
+.eb-articles { --card-bg: #f3f7ef; }
+
+.eb-journey-icon {
+  font-size: 3.7rem;
+  line-height: 1.4;
+}
+
+.eb-journey-card h3 { font-size: 1.5rem; margin: 10px 0; }
+.eb-journey-card p { line-height: 1.45; margin: 0 0 20px; }
+.eb-journey-card strong { margin-top: auto; color: var(--eb-green); }
+.eb-journey-card:hover { border-color: var(--eb-green); color: #202622; }
+
+.eb-home-quote {
+  margin-top: 36px;
+  padding: 22px;
+  border-radius: 14px;
+  background: #e1ede2;
+  text-align: center;
+  font-size: 1.5rem;
+  font-style: italic;
+}
+
+@media (max-width: 1000px) {
+  .eb-journey-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 650px) {
+  .eb-journey-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .eb-home-hero {
+    min-height: 360px;
+    background-size: cover, auto 100%;
+    background-position: center, 65% center;
+  }
+}

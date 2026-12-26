@@ -1,0 +1,30 @@
+---
+title: "Machine Learning"
+description: "Explore articles from classical machine learning to deep learning."
+listing:
+  contents:
+    - "supervised/**/*.qmd"
+    - "unsupervised/**/*.qmd"
+    - "deep_learning/**/*.qmd"
+  type: default
+  sort: "date desc"
+  categories: true
+  fields: [title, date, description, categories]
+  filter-ui: true
+  sort-ui: true
+---
+
+
+**Machine learning (ML)** is a process in the field of artificial intelligence
+where a computer system uses statistical algorithms, often neural networks,
+to encode underlying patterns from data and becomes able to generalize to unseen
+data, thus able to perform tasks without explicit programming or instructions.
+  [@wiki_Machine_learning].
+
+- **Supervised learning:** Predict outcomes from labeled data through
+  classification, regression, and related methods
+  [@wiki_supervised_learning].
+
+- **Unsupervised learning:** Discover patterns in unlabeled data through
+  clustering, dimensionality reduction, and representation learning
+  [@wiki_unsupervised_learning].

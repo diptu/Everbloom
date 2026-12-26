@@ -1,0 +1,18 @@
+[
+  {
+    "listing": "/articles/index.html",
+    "items": [
+      "/articles/supervised/backpropagation.html",
+      "/articles/supervised/linear-regression-from-scratch.html",
+      "/articles/supervised/logistic-regression.html"
+    ]
+  },
+  {
+    "listing": "/articles/machine-learning.html",
+    "items": [
+      "/articles/supervised/backpropagation.html",
+      "/articles/supervised/linear-regression-from-scratch.html",
+      "/articles/supervised/logistic-regression.html"
+    ]
+  }
+]

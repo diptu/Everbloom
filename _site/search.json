@@ -1,0 +1,177 @@
+[
+  {
+    "objectID": "articles/supervised/linear-regression-from-scratch.html",
+    "href": "articles/supervised/linear-regression-from-scratch.html",
+    "title": "Linear Regression from Scratch",
+    "section": "",
+    "text": "Start with a linear model and derive the loss function."
+  },
+  {
+    "objectID": "articles/index.html",
+    "href": "articles/index.html",
+    "title": "Articles",
+    "section": "",
+    "text": "KNOWLEDGE HUB\n      Articles\n      Explore articles by topic, from classical machine learning\n        to deep learning.\n    \n  \n\n  \n    \n      \n        All articles\n      \n      \n        Machine Learning\n      \n      \n        Deep Learning\n      \n    \n\n    Explore articles\n\n    \n      \n        \n          \n            \n            \n            \n              \n              \n              \n              \n              \n              \n              \n            \n          \n        \n        \n          Topic overview\n          Machine Learning\n          Explore learning paradigms, core algorithms,\n            and their mathematical foundations.\n          Explore topic →\n        \n      \n\n      \n        \n          \n            \n            \n            \n              \n              \n              \n              \n              \n              \n            \n          \n        \n        \n          Machine Learning\n          Linear Regression from Scratch\n          Derive linear regression and implement it with\n            NumPy and gradient descent.\n          Read article →\n        \n      \n\n      \n        \n          \n            \n            \n            \n          \n        \n        \n          Machine Learning\n          Logistic Regression\n          Understand binary classification, the sigmoid\n            function, and cross-entropy loss.\n          Read article →\n        \n      \n\n      \n        \n          \n            \n            \n              \n              \n              \n              \n              \n              \n            \n          \n        \n        \n          Deep Learning\n          Backpropagation\n          Learn how the chain rule propagates gradients\n            through neural networks.\n          Read article →"
+  },
+  {
+    "objectID": "articles/supervised/logistic-regression.html",
+    "href": "articles/supervised/logistic-regression.html",
+    "title": "Logistic Regression from Scratch",
+    "section": "",
+    "text": "Start with a linear model and derive the loss function.\n\n\nAdd executable Python cells here."
+  },
+  {
+    "objectID": "articles/deep_learning/backpropagation.html",
+    "href": "articles/deep_learning/backpropagation.html",
+    "title": "Linear Regression from Scratch",
+    "section": "",
+    "text": "Start with a linear model and derive the loss function."
+  },
+  {
+    "objectID": "articles/deep_learning/attention.html",
+    "href": "articles/deep_learning/attention.html",
+    "title": "Linear Regression from Scratch",
+    "section": "",
+    "text": "Start with a linear model and derive the loss function."
+  },
+  {
+    "objectID": "articles/supervised/linear-regression-from-scratch.html#linear-regression",
+    "href": "articles/supervised/linear-regression-from-scratch.html#linear-regression",
+    "title": "Linear Regression from Scratch",
+    "section": "",
+    "text": "Start with a linear model and derive the loss function."
+  },
+  {
+    "objectID": "articles/supervised/linear-regression-from-scratch.html#implementation",
+    "href": "articles/supervised/linear-regression-from-scratch.html#implementation",
+    "title": "Linear Regression from Scratch",
+    "section": "Implementation",
+    "text": "Implementation\nAdd executable Python cells here."
+  },
+  {
+    "objectID": "articles/supervised/logistic-regression.html#linear-regression",
+    "href": "articles/supervised/logistic-regression.html#linear-regression",
+    "title": "Logistic Regression from Scratch",
+    "section": "",
+    "text": "Start with a linear model and derive the loss function."
+  },
+  {
+    "objectID": "articles/supervised/logistic-regression.html#implementation",
+    "href": "articles/supervised/logistic-regression.html#implementation",
+    "title": "Logistic Regression from Scratch",
+    "section": "",
+    "text": "Add executable Python cells here."
+  },
+  {
+    "objectID": "articles/deep_learning/attention.html#attention",
+    "href": "articles/deep_learning/attention.html#attention",
+    "title": "Linear Regression from Scratch",
+    "section": "",
+    "text": "Start with a linear model and derive the loss function."
+  },
+  {
+    "objectID": "articles/deep_learning/attention.html#implementation",
+    "href": "articles/deep_learning/attention.html#implementation",
+    "title": "Linear Regression from Scratch",
+    "section": "Implementation",
+    "text": "Implementation\nAdd executable Python cells here."
+  },
+  {
+    "objectID": "articles/deep_learning/backpropagation.html#backpropagation",
+    "href": "articles/deep_learning/backpropagation.html#backpropagation",
+    "title": "Linear Regression from Scratch",
+    "section": "",
+    "text": "Start with a linear model and derive the loss function."
+  },
+  {
+    "objectID": "articles/deep_learning/backpropagation.html#implementation",
+    "href": "articles/deep_learning/backpropagation.html#implementation",
+    "title": "Linear Regression from Scratch",
+    "section": "Implementation",
+    "text": "Implementation\nAdd executable Python cells here."
+  },
+  {
+    "objectID": "articles/supervised/backpropagation.html",
+    "href": "articles/supervised/backpropagation.html",
+    "title": "Backpropagation",
+    "section": "",
+    "text": "Start with a linear model and derive the loss function."
+  },
+  {
+    "objectID": "articles/supervised/backpropagation.html#backpropagation",
+    "href": "articles/supervised/backpropagation.html#backpropagation",
+    "title": "Backpropagation",
+    "section": "",
+    "text": "Start with a linear model and derive the loss function."
+  },
+  {
+    "objectID": "articles/supervised/backpropagation.html#implementation",
+    "href": "articles/supervised/backpropagation.html#implementation",
+    "title": "Backpropagation",
+    "section": "Implementation",
+    "text": "Implementation\nAdd executable Python cells here."
+  },
+  {
+    "objectID": "index.html#explore-the-learning-journey",
+    "href": "index.html#explore-the-learning-journey",
+    "title": "Everbloom",
+    "section": "Explore the learning journey",
+    "text": "Explore the learning journey\nPick a starting point and follow your curiosity.\n\n\nNotebooks\nStudy concepts through executable notes.\n\n\nExperiments\nTest ideas and compare results.\n\n\nProjects\nBuild end-to-end ML systems.\n\n\nPapers\nRead and break down research.\n\n\nArticles\nExplore topics from classical ML to deep learning."
+  },
+  {
+    "objectID": "articles/index.html#explore-by-topic",
+    "href": "articles/index.html#explore-by-topic",
+    "title": "Articles",
+    "section": "Explore by topic",
+    "text": "Explore by topic\n\nAll articles Supervised Learning Unsupervised Learning"
+  },
+  {
+    "objectID": "articles/index.html#latest-articles",
+    "href": "articles/index.html#latest-articles",
+    "title": "Articles",
+    "section": "Latest articles",
+    "text": "Latest articles"
+  },
+  {
+    "objectID": "articles/machine-learning.html",
+    "href": "articles/machine-learning.html",
+    "title": "Machine Learning",
+    "section": "",
+    "text": "Machine learning (ML) is a process in the field of artificial intelligence where a computer system uses statistical algorithms, often neural networks, to encode underlying patterns from data and becomes able to generalize to unseen data, thus able to perform tasks without explicit programming or instructions. (wiki_Machine_learning?).\n\nSupervised learning: Predict outcomes from labeled data through classification, regression, and related methods (Wikipedia contributors, n.d.-a).\nUnsupervised learning: Discover patterns in unlabeled data through clustering, dimensionality reduction, and representation learning (Wikipedia contributors, n.d.-b).\n\n\n\n\n\n\n\n\n   \n    \n    \n      Order By\n      Default\n      \n        Title\n      \n      \n        Date - Oldest\n      \n      \n        Date - Newest\n      \n    \n  \n    \n      \n      \n    \n\n\n\n\n\nBackpropagation\n\n\n\nSupervised Learning\n\nNumPy\n\n\n\n\nDerive gradient descent and implement it in NumPy.\n\n\n\n\n\n\nDec 25, 2026\n\n\n\n\n\n\n\nLinear Regression from Scratch\n\n\n\nSupervised Learning\n\nNumPy\n\n\n\n\nDerive gradient descent and implement it in NumPy.\n\n\n\n\n\n\nDec 25, 2026\n\n\n\n\n\n\n\nLogistic Regression from Scratch\n\n\n\nSupervised Learning\n\nNumPy\n\n\n\n\nDerive gradient descent and implement it in NumPy.\n\n\n\n\n\n\nDec 25, 2026\n\n\n\n\n\nNo matching items\nReferences\n\nWikipedia contributors. n.d.-a. Supervised Learning. Https://en.wikipedia.org/wiki/Supervised_learning.\n\n\nWikipedia contributors. n.d.-b. Unsupervised Learning. Https://en.wikipedia.org/wiki/Unsupervised_learning."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Home",
+    "section": "",
+    "text": "Everbloom\n      Learn · Build · Explore\n      \n        A curated space for machine learning, deep learning,\n        and beyond — from foundational concepts to real-world projects.\n      \n      \n        Start Exploring →\n      \n    \n  \n\n  \n    Learning Journey\n    \n      \n        💻\n        Notebooks\n        Interactive notebooks for hands-on learning.\n        Browse Notebooks →\n      \n      \n        ⚗️\n        Experiments\n        Run and reproduce machine learning experiments.\n        View Experiments →\n      \n      \n        📁\n        Projects\n        End-to-end ML projects with practical insights.\n        Explore Projects →\n      \n      \n        📄\n        Papers\n        Read key research papers and summaries.\n        Read Papers →\n      \n      \n        📖\n        Articles\n        In-depth articles on ML theory and practice.\n        Explore Articles →\n      \n    \n    \n      “Grow your knowledge, one step at a time.”"
+  },
+  {
+    "objectID": "notebooks/index.html",
+    "href": "notebooks/index.html",
+    "title": "Notebooks",
+    "section": "",
+    "text": "Notebooks\n      Learn by doing with interactive notebooks,\n        from basics to advanced topics.\n      \n        Browse All Notebooks →\n      \n    \n  \n\n  \n    Featured Notebooks\n    \n      Hands-on tutorials and practical examples to deepen your understanding.\n    \n\n    \n      \n        \n          \n            \n            \n            \n            \n          \n        \n        \n          Python\n          Python Basics\n          Get started with Python for machine learning.\n          Open Notebook →\n        \n      \n\n      \n        \n          \n            \n            \n            \n              \n              \n              \n              \n              \n              \n              \n            \n          \n        \n        \n          Machine Learning\n          Linear Regression\n          Implement linear regression from scratch.\n          Open Notebook →\n        \n      \n\n      \n        \n          \n            \n            \n            \n          \n        \n        \n          Machine Learning\n          Logistic Regression\n          Understand binary classification with logistic regression.\n          Open Notebook →\n        \n      \n\n      \n        \n          \n            \n            \n              \n              \n              \n              \n              \n              \n              \n            \n          \n        \n        \n          Deep Learning\n          Neural Networks\n          Build and train a simple neural network.\n          Open Notebook →\n        \n      \n    \n\n    Keep learning, keep growing."
+  },
+  {
+    "objectID": "experiments/index.html",
+    "href": "experiments/index.html",
+    "title": "Experiments",
+    "section": "",
+    "text": "EXPERIMENT LAB\n      Experiments\n      Test ideas, compare models, and reproduce results\n        across machine learning and deep learning.\n      \n        Browse Experiments →\n      \n    \n  \n\n  \n    Featured Experiments\n    Explore practical model comparisons\n      and reproducible benchmarks.\n\n    \n      All\n      Machine Learning\n      Deep Learning\n      Time Series\n    \n\n    \n      \n        \n          \n            \n            \n            \n              \n              \n              \n            \n          \n        \n        \n          Machine Learning\n          Linear Regression\n          Compare optimization methods and evaluate prediction error.\n          View experiment →\n        \n      \n\n      \n        \n          \n            \n            \n              \n              \n              \n            \n          \n        \n        \n          Deep Learning\n          Neural Network Training\n          Investigate learning rates, activations, and convergence.\n          View experiment →\n        \n      \n\n      \n        \n          \n            \n            \n            \n          \n        \n        \n          Time Series\n          LSTM Forecasting\n          Evaluate sequence models across forecast horizons.\n          View experiment →\n        \n      \n\n      \n        \n          \n            \n            \n              \n              \n              \n            \n          \n        \n        \n          Time Series\n          Forecasting Benchmark\n          Compare forecasting models using consistent metrics.\n          View experiment →\n        \n      \n    \n\n    “Good experiments turn ideas into evidence.”"
+  },
+  {
+    "objectID": "projects/index.html",
+    "href": "projects/index.html",
+    "title": "Projects",
+    "section": "",
+    "text": "EVERBLOOM / PROJECTS\n      From ideas to systems.\n      \n        Explore end-to-end machine learning projects,\n        from foundational implementations to production-ready\n        forecasting and energy intelligence platforms.\n      \n      \n        Machine Learning\n        Engineering\n        Research\n      \n    \n\n    \n      \n        \n        \n        \n        \n        \n        \n        \n        \n      \n      \n        \n        \n        \n        \n        \n      \n    \n  \n\n  \n    \n      \n        PORTFOLIO\n        Explore projects\n      \n      4 projects\n    \n\n    \n      All\n      Machine Learning\n      Deep Learning\n      Time Series\n      Engineering\n    \n\n    \n\n      \n        \n          \n            \n              \n              \n            \n            \n            \n              \n              \n              \n            \n          \n        \n        \n          Energy intelligence\n          EcoLens\n          \n            An end-to-end energy intelligence platform for\n            demand forecasting and carbon accounting.\n          \n          \n            PythonPostgreSQLLSTM\n          \n          Explore project →\n        \n      \n\n      \n        \n          \n            \n              \n            \n            \n            \n          \n        \n        \n          Forecasting framework\n          TimeSeriesLab\n          \n            A reproducible framework for training, evaluating\n            and benchmarking time-series forecasting models.\n          \n          \n            PythonPyTorchBenchmarking\n          \n          Explore project →\n        \n      \n\n      \n        \n          \n            \n              \n              \n              \n            \n            \n              \n              \n              \n              \n            \n            \n              \n              \n              \n              \n            \n          \n        \n        \n          Sequence modeling\n          Time Series from Scratch\n          \n            Implement recurrent neural networks, LSTMs\n            and backpropagation through time from first principles.\n          \n          \n            NumPyRNNLSTM\n          \n          Explore project →\n        \n      \n\n      \n        \n          \n            \n              \n            \n            \n              \n              \n              \n              \n              \n              \n            \n          \n        \n        \n          Neural networks\n          ANN Mastery\n          \n            A hands-on implementation of artificial neural\n            networks, optimizers and training pipelines.\n          \n          \n            NumPyNeural NetworksPython\n          \n          Explore project →\n        \n      \n\n    \n  \n\n  \n    ✳\n    \n      Build. Test. Improve.\n      \n        Turn mathematical ideas into reproducible\n        implementations and useful real-world systems."
+  },
+  {
+    "objectID": "papers/index.html",
+    "href": "papers/index.html",
+    "title": "Papers",
+    "section": "",
+    "text": "RESEARCH LIBRARY\n      Research Papers\n      \n        Explore foundational and emerging research in machine\n        learning, deep learning, time series, and language models.\n      \n    \n\n    \n      \n        \n          \n          \n          \n          \n        \n      \n    \n  \n\n  \n    \n      Explore Papers\n      Research summaries, key ideas, and implementation notes.\n    \n\n    \n      All Papers\n      Machine Learning\n      Deep Learning\n      Time Series\n      LLMs\n    \n\n    \n\n      \n        \n          Transformers2017\n        \n        Attention Is All You Need\n        Vaswani et al.\n        Transformer architecture and attention-based sequence modeling.\n        \n          To read\n          Explore notes →\n        \n      \n\n      \n        \n          Recurrent Networks1997\n        \n        Long Short-Term Memory\n        Hochreiter & Schmidhuber\n        A foundational architecture for learning long-range dependencies.\n        \n          To read\n          Explore notes →\n        \n      \n\n      \n        \n          Forecasting2021\n        \n        Informer\n        Zhou et al.\n        Efficient Transformer-based long-sequence forecasting.\n        \n          To read\n          Explore notes →\n        \n      \n\n      \n        \n          Computer Vision2016\n        \n        Deep Residual Learning\n        He et al.\n        Residual connections for training deeper neural networks.\n        \n          To read\n          Explore notes →\n        \n      \n\n    \n  \n\n  \n    Read the paper. Understand the idea. Build it from scratch."
+  }
+]

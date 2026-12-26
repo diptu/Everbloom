@@ -1,0 +1,64 @@
+---
+title: "Home"
+page-layout: full
+title-block-style: none
+toc: false
+css: styles/home.css
+---
+
+```{=html}
+<main class="eb-home">
+  <header class="eb-home-hero">
+    <div class="eb-home-intro">
+      <h1>Everbloom</h1>
+      <p class="eb-home-motto">Learn <span>·</span> Build <span>·</span> Explore</p>
+      <p class="eb-home-description">
+        A curated space for machine learning, deep learning,
+        and beyond — from foundational concepts to real-world projects.
+      </p>
+      <a class="eb-home-button" href="articles/index.html">
+        Start Exploring →
+      </a>
+    </div>
+  </header>
+
+  <section class="eb-journey" aria-labelledby="journey-title">
+    <h2 id="journey-title">Learning Journey</h2>
+    <div class="eb-journey-grid">
+      <a class="eb-journey-card eb-notebooks" href="notebooks/index.html">
+        <span class="eb-journey-icon" aria-hidden="true">💻</span>
+        <h3>Notebooks</h3>
+        <p>Interactive notebooks for hands-on learning.</p>
+        <strong>Browse Notebooks →</strong>
+      </a>
+      <a class="eb-journey-card eb-experiments" href="experiments/index.html">
+        <span class="eb-journey-icon" aria-hidden="true">⚗️</span>
+        <h3>Experiments</h3>
+        <p>Run and reproduce machine learning experiments.</p>
+        <strong>View Experiments →</strong>
+      </a>
+      <a class="eb-journey-card eb-projects" href="projects/index.html">
+        <span class="eb-journey-icon" aria-hidden="true">📁</span>
+        <h3>Projects</h3>
+        <p>End-to-end ML projects with practical insights.</p>
+        <strong>Explore Projects →</strong>
+      </a>
+      <a class="eb-journey-card eb-papers" href="papers/index.html">
+        <span class="eb-journey-icon" aria-hidden="true">📄</span>
+        <h3>Papers</h3>
+        <p>Read key research papers and summaries.</p>
+        <strong>Read Papers →</strong>
+      </a>
+      <a class="eb-journey-card eb-articles" href="articles/index.html">
+        <span class="eb-journey-icon" aria-hidden="true">📖</span>
+        <h3>Articles</h3>
+        <p>In-depth articles on ML theory and practice.</p>
+        <strong>Explore Articles →</strong>
+      </a>
+    </div>
+    <div class="eb-home-quote">
+      “Grow your knowledge, one step at a time.”
+    </div>
+  </section>
+</main>
+```

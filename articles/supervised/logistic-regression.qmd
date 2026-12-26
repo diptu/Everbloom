@@ -1,0 +1,16 @@
+
+---
+title: "Logistic Regression from Scratch"
+description: "Derive gradient descent and implement it in NumPy."
+date: 2026-12-25
+categories: [Supervised Learning, NumPy]
+---
+
+# Logistic Regression
+
+
+Start with a linear model and derive the loss function.
+
+## Implementation
+
+Add executable Python cells here.

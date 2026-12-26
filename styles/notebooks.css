@@ -1,0 +1,153 @@
+.nb-home {
+  --nb-green: #087a50;
+  color: #202523;
+}
+
+.nb-hero {
+  min-height: 345px;
+  display: flex;
+  align-items: center;
+  padding: 40px max(6vw, 24px);
+  color: white;
+  background:
+    linear-gradient(90deg, #09251bea 0%, #09251b99 40%, transparent 75%),
+    url("../assets/everbloom-hero.webp") center / cover no-repeat,
+    #123b29;
+}
+
+.nb-hero h1,
+.nb-hero p,
+.nb-section h2,
+.nb-card h3,
+.nb-quote {
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.nb-hero h1 {
+  color: white;
+  font-size: clamp(3.5rem, 6vw, 6rem);
+  line-height: 1;
+  margin: 0 0 20px;
+}
+
+.nb-hero p {
+  font-size: clamp(1.25rem, 2vw, 1.9rem);
+  line-height: 1.25;
+  margin: 0 0 24px;
+}
+
+.nb-button {
+  display: inline-block;
+  padding: 13px 25px;
+  border-radius: 40px;
+  background: var(--nb-green);
+  color: white;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.nb-button:hover {
+  background: #09623f;
+  color: white;
+}
+
+.nb-section {
+  padding: 28px max(2.5vw, 20px) 36px;
+}
+
+.nb-section h2 {
+  border-left: 5px solid var(--nb-green);
+  padding-left: 16px;
+  font-size: clamp(2rem, 3vw, 2.8rem);
+  margin: 0 0 6px;
+}
+
+.nb-subtitle {
+  color: #505760;
+  margin: 0 0 22px;
+  font-size: 1.1rem;
+}
+
+.nb-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.nb-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #dce1df;
+  border-radius: 12px;
+  background: var(--nb-bg);
+  color: #202523;
+  text-decoration: none;
+  box-shadow: 0 2px 5px #0000000d;
+}
+
+.nb-card:hover {
+  color: #202523;
+  border-color: var(--nb-green);
+}
+
+.nb-mint { --nb-bg: #f1f7f4; --nb-art: #dcefe6; }
+.nb-blue { --nb-bg: #f1f6fa; --nb-art: #deedf7; }
+.nb-lilac { --nb-bg: #f6f3fa; --nb-art: #eae3f7; }
+.nb-purple { --nb-bg: #f3f6f0; --nb-art: #e2eddf; }
+
+.nb-art {
+  margin: 10px 8% 0;
+  height: 140px;
+  display: grid;
+  place-items: center;
+  border-radius: 48%;
+  background: var(--nb-art);
+}
+
+.nb-art svg { width: 160px; max-width: 85%; height: 100px; }
+
+.nb-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 16px 22px 22px;
+}
+
+.nb-tag {
+  border-radius: 20px;
+  padding: 3px 12px;
+  background: var(--nb-art);
+  color: #14543c;
+  font-size: .85rem;
+  font-weight: 600;
+}
+
+.nb-card h3 { font-size: 1.5rem; margin: 12px 0 8px; }
+.nb-card p { line-height: 1.45; margin: 0 0 20px; }
+.nb-link { margin-top: auto; color: var(--nb-green); font-weight: 600; }
+
+.nb-quote {
+  margin-top: 30px;
+  padding: 24px;
+  border-radius: 14px;
+  background: #e0eddf;
+  text-align: center;
+  font-size: 1.6rem;
+  font-style: italic;
+}
+
+@media (max-width: 950px) {
+  .nb-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 560px) {
+  .nb-grid { grid-template-columns: 1fr; }
+  .nb-hero {
+    background-position: center, 65% center, center;
+    background-image:
+      linear-gradient(90deg, #09251bf5, #09251b99),
+      url("../assets/everbloom-hero.webp");
+  }
+}

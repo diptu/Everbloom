@@ -1,0 +1,245 @@
+---
+title: "Projects"
+page-layout: full
+title-block-style: none
+toc: false
+css: ../styles/projects.css
+---
+
+```{=html}
+<div class="projects-page">
+
+  <section class="projects-hero">
+    <div class="projects-hero-content">
+      <span class="projects-eyebrow">EVERBLOOM / PROJECTS</span>
+      <h1>From ideas to systems.</h1>
+      <p>
+        Explore end-to-end machine learning projects,
+        from foundational implementations to production-ready
+        forecasting and energy intelligence platforms.
+      </p>
+      <div class="projects-hero-tags">
+        <span>Machine Learning</span>
+        <span>Engineering</span>
+        <span>Research</span>
+      </div>
+    </div>
+
+    <svg class="projects-hero-art" viewBox="0 0 320 220"
+         fill="none" aria-hidden="true">
+      <g stroke="#83b59b" stroke-width="1.5">
+        <path d="M35 110 L115 65 L195 110 L115 155 Z"/>
+        <path d="M35 110 V137 L115 182 L195 137 V110"/>
+        <path d="M115 155 V182"/>
+        <path d="M75 65 L155 20 L235 65 L155 110 Z"/>
+        <path d="M75 65 V85 M235 65 V85"/>
+        <path d="M155 110 V130"/>
+        <path d="M155 130 L235 85 L300 122 L220 167 Z"/>
+        <path d="M220 167 V190 L300 145 V122"/>
+      </g>
+      <g fill="#b9e4ca">
+        <circle cx="115" cy="65" r="4"/>
+        <circle cx="155" cy="20" r="4"/>
+        <circle cx="195" cy="110" r="4"/>
+        <circle cx="220" cy="167" r="4"/>
+        <circle cx="35" cy="110" r="4"/>
+      </g>
+    </svg>
+  </section>
+
+  <section class="projects-collection">
+    <div class="projects-section-heading">
+      <div>
+        <span class="projects-kicker">PORTFOLIO</span>
+        <h2>Explore projects</h2>
+      </div>
+      <span class="projects-count" id="projects-count">4 projects</span>
+    </div>
+
+    <div class="projects-filters" aria-label="Filter projects">
+      <button class="active" data-filter="all">All</button>
+      <button data-filter="ml">Machine Learning</button>
+      <button data-filter="dl">Deep Learning</button>
+      <button data-filter="ts">Time Series</button>
+      <button data-filter="engineering">Engineering</button>
+    </div>
+
+    <div class="projects-grid">
+
+      <a class="project-card" data-category="ml ts engineering"
+         href="ecolens.html">
+        <div class="project-art art-eco">
+          <svg viewBox="0 0 320 140" fill="none" aria-hidden="true">
+            <g stroke="#83ad96" opacity=".35">
+              <path d="M20 35 H300 M20 70 H300 M20 105 H300"/>
+              <path d="M55 15 V125 M125 15 V125 M195 15 V125 M265 15 V125"/>
+            </g>
+            <path d="M15 106 L50 88 L80 99 L115 56 L145 70
+                     L180 35 L215 49 L250 20 L305 35"
+                  stroke="#286b4d" stroke-width="4"
+                  stroke-linecap="round" stroke-linejoin="round"/>
+            <g fill="#286b4d">
+              <circle cx="115" cy="56" r="5"/>
+              <circle cx="180" cy="35" r="5"/>
+              <circle cx="250" cy="20" r="5"/>
+            </g>
+          </svg>
+        </div>
+        <div class="project-body">
+          <span class="project-type">Energy intelligence</span>
+          <h3>EcoLens</h3>
+          <p>
+            An end-to-end energy intelligence platform for
+            demand forecasting and carbon accounting.
+          </p>
+          <div class="project-tags">
+            <span>Python</span><span>PostgreSQL</span><span>LSTM</span>
+          </div>
+          <span class="project-link">Explore project →</span>
+        </div>
+      </a>
+
+      <a class="project-card" data-category="ml ts engineering"
+         href="timeseries-lab.html">
+        <div class="project-art art-lab">
+          <svg viewBox="0 0 320 140" fill="none" aria-hidden="true">
+            <g stroke="#8da9cf" opacity=".5">
+              <path d="M20 35 H300 M20 70 H300 M20 105 H300"/>
+            </g>
+            <path d="M15 95 Q35 30 60 65 T105 60 T150 55
+                     T195 45 T240 35 T305 25"
+                  stroke="#3867a0" stroke-width="3.5"/>
+            <path d="M15 110 Q40 65 65 85 T110 75 T155 70
+                     T200 60 T245 50 T305 45"
+                  stroke="#7397c6" stroke-width="3"
+                  stroke-dasharray="7 5"/>
+          </svg>
+        </div>
+        <div class="project-body">
+          <span class="project-type">Forecasting framework</span>
+          <h3>TimeSeriesLab</h3>
+          <p>
+            A reproducible framework for training, evaluating
+            and benchmarking time-series forecasting models.
+          </p>
+          <div class="project-tags">
+            <span>Python</span><span>PyTorch</span><span>Benchmarking</span>
+          </div>
+          <span class="project-link">Explore project →</span>
+        </div>
+      </a>
+
+      <a class="project-card" data-category="dl ts"
+         href="timeseries-from-scratch.html">
+        <div class="project-art art-sequence">
+          <svg viewBox="0 0 320 140" fill="none" aria-hidden="true">
+            <g stroke="#9472b5" stroke-width="2">
+              <path d="M55 70 H125 M125 70 H195 M195 70 H265"/>
+              <path d="M55 45 V20 M125 45 V20 M195 45 V20 M265 45 V20"/>
+              <path d="M55 95 V120 M125 95 V120 M195 95 V120 M265 95 V120"/>
+            </g>
+            <g fill="#f4edfb" stroke="#805ca8" stroke-width="2">
+              <rect x="30" y="45" width="50" height="50" rx="10"/>
+              <rect x="100" y="45" width="50" height="50" rx="10"/>
+              <rect x="170" y="45" width="50" height="50" rx="10"/>
+              <rect x="240" y="45" width="50" height="50" rx="10"/>
+            </g>
+            <g fill="#805ca8">
+              <circle cx="55" cy="70" r="7"/>
+              <circle cx="125" cy="70" r="7"/>
+              <circle cx="195" cy="70" r="7"/>
+              <circle cx="265" cy="70" r="7"/>
+            </g>
+          </svg>
+        </div>
+        <div class="project-body">
+          <span class="project-type">Sequence modeling</span>
+          <h3>Time Series from Scratch</h3>
+          <p>
+            Implement recurrent neural networks, LSTMs
+            and backpropagation through time from first principles.
+          </p>
+          <div class="project-tags">
+            <span>NumPy</span><span>RNN</span><span>LSTM</span>
+          </div>
+          <span class="project-link">Explore project →</span>
+        </div>
+      </a>
+
+      <a class="project-card" data-category="dl ml"
+         href="ann-mastery.html">
+        <div class="project-art art-ann">
+          <svg viewBox="0 0 320 140" fill="none" aria-hidden="true">
+            <g stroke="#b99a67" stroke-width="1.5" opacity=".8">
+              <path d="M65 40 L160 25 L255 70 M65 40 L160 70 L255 70
+                       M65 40 L160 115 L255 70 M65 100 L160 25
+                       M65 100 L160 70 M65 100 L160 115"/>
+            </g>
+            <g fill="#fff5df" stroke="#a77b39" stroke-width="2.5">
+              <circle cx="65" cy="40" r="12"/>
+              <circle cx="65" cy="100" r="12"/>
+              <circle cx="160" cy="25" r="12"/>
+              <circle cx="160" cy="70" r="12"/>
+              <circle cx="160" cy="115" r="12"/>
+              <circle cx="255" cy="70" r="12"/>
+            </g>
+          </svg>
+        </div>
+        <div class="project-body">
+          <span class="project-type">Neural networks</span>
+          <h3>ANN Mastery</h3>
+          <p>
+            A hands-on implementation of artificial neural
+            networks, optimizers and training pipelines.
+          </p>
+          <div class="project-tags">
+            <span>NumPy</span><span>Neural Networks</span><span>Python</span>
+          </div>
+          <span class="project-link">Explore project →</span>
+        </div>
+      </a>
+
+    </div>
+  </section>
+
+  <section class="projects-quote">
+    <span class="quote-symbol">✳</span>
+    <div>
+      <strong>Build. Test. Improve.</strong>
+      <p>
+        Turn mathematical ideas into reproducible
+        implementations and useful real-world systems.
+      </p>
+    </div>
+  </section>
+
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const buttons = document.querySelectorAll(".projects-filters button");
+  const cards = document.querySelectorAll(".project-card");
+  const count = document.getElementById("projects-count");
+
+  buttons.forEach(button => {
+    button.addEventListener("click", () => {
+      const filter = button.dataset.filter;
+      let visible = 0;
+
+      buttons.forEach(b => b.classList.remove("active"));
+      button.classList.add("active");
+
+      cards.forEach(card => {
+        const show = filter === "all" ||
+          card.dataset.category.split(" ").includes(filter);
+
+        card.hidden = !show;
+        if (show) visible++;
+      });
+
+      count.textContent = `${visible} project${visible === 1 ? "" : "s"}`;
+    });
+  });
+});
+</script>
+```

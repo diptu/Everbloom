@@ -1,0 +1,136 @@
+---
+title: "Experiments"
+page-layout: full
+title-block-style: none
+toc: false
+css: ../styles/experiments.css
+---
+
+```{=html}
+<div class="ex-home">
+  <header class="ex-hero">
+    <div class="ex-intro">
+      <div class="ex-eyebrow">EXPERIMENT LAB</div>
+      <h1>Experiments</h1>
+      <p>Test ideas, compare models, and reproduce results
+        across machine learning and deep learning.</p>
+      <a class="ex-button" href="#featured-experiments">
+        Browse Experiments →
+      </a>
+    </div>
+  </header>
+
+  <section class="ex-section" id="featured-experiments">
+    <h2>Featured Experiments</h2>
+    <p class="ex-subtitle">Explore practical model comparisons
+      and reproducible benchmarks.</p>
+
+    <nav class="ex-filters" aria-label="Filter experiments">
+      <button type="button" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" data-filter="ml" aria-pressed="false">Machine Learning</button>
+      <button type="button" data-filter="dl" aria-pressed="false">Deep Learning</button>
+      <button type="button" data-filter="ts" aria-pressed="false">Time Series</button>
+    </nav>
+
+    <div class="ex-grid">
+      <a class="ex-card" data-topic="ml" href="linear-regression.html">
+        <div class="ex-art ex-blue" aria-hidden="true">
+          <svg viewBox="0 0 160 100">
+            <path d="M20 10 V88 H145" fill="none" stroke="#647b91" stroke-width="2"/>
+            <path d="M27 78 L139 18" stroke="#2878c5" stroke-width="3"/>
+            <g fill="#2878c5">
+              <circle cx="32" cy="70" r="4"/><circle cx="50" cy="72" r="4"/>
+              <circle cx="66" cy="50" r="4"/><circle cx="83" cy="54" r="4"/>
+              <circle cx="103" cy="31" r="4"/><circle cx="128" cy="24" r="4"/>
+            </g>
+          </svg>
+        </div>
+        <div class="ex-body">
+          <span class="ex-tag">Machine Learning</span>
+          <h3>Linear Regression</h3>
+          <p>Compare optimization methods and evaluate prediction error.</p>
+          <span class="ex-link">View experiment →</span>
+        </div>
+      </a>
+
+      <a class="ex-card" data-topic="dl" href="neural-network.html">
+        <div class="ex-art ex-lilac" aria-hidden="true">
+          <svg viewBox="0 0 160 100">
+            <path d="M25 25 L80 15 M25 25 L80 50 M25 25 L80 85
+                     M25 75 L80 15 M25 75 L80 50 M25 75 L80 85
+                     M80 15 L135 50 M80 50 L135 50 M80 85 L135 50"
+                  fill="none" stroke="#927dbb" stroke-width="2"/>
+            <g fill="#f5efff" stroke="#7656b5" stroke-width="3">
+              <circle cx="25" cy="25" r="8"/><circle cx="25" cy="75" r="8"/>
+              <circle cx="80" cy="15" r="8"/><circle cx="80" cy="50" r="8"/>
+              <circle cx="80" cy="85" r="8"/><circle cx="135" cy="50" r="8"/>
+            </g>
+          </svg>
+        </div>
+        <div class="ex-body">
+          <span class="ex-tag">Deep Learning</span>
+          <h3>Neural Network Training</h3>
+          <p>Investigate learning rates, activations, and convergence.</p>
+          <span class="ex-link">View experiment →</span>
+        </div>
+      </a>
+
+      <a class="ex-card" data-topic="ts" href="lstm-forecasting.html">
+        <div class="ex-art ex-mint" aria-hidden="true">
+          <svg viewBox="0 0 160 100">
+            <path d="M15 12 V88 H145" fill="none" stroke="#648578" stroke-width="2"/>
+            <path d="M20 65 L35 42 L49 55 L64 26 L80 46 L95 30
+                     L110 45 L140 20" fill="none" stroke="#218563" stroke-width="3"/>
+            <path d="M95 30 L110 45 L140 20" fill="none" stroke="#218563"
+                  stroke-width="4" stroke-dasharray="5 5"/>
+          </svg>
+        </div>
+        <div class="ex-body">
+          <span class="ex-tag">Time Series</span>
+          <h3>LSTM Forecasting</h3>
+          <p>Evaluate sequence models across forecast horizons.</p>
+          <span class="ex-link">View experiment →</span>
+        </div>
+      </a>
+
+      <a class="ex-card" data-topic="ts" href="model-benchmark.html">
+        <div class="ex-art ex-peach" aria-hidden="true">
+          <svg viewBox="0 0 160 100">
+            <path d="M20 12 V88 H145" fill="none" stroke="#92745d" stroke-width="2"/>
+            <g fill="#c9874c">
+              <rect x="33" y="48" width="22" height="40" rx="3"/>
+              <rect x="70" y="22" width="22" height="66" rx="3"/>
+              <rect x="107" y="35" width="22" height="53" rx="3"/>
+            </g>
+          </svg>
+        </div>
+        <div class="ex-body">
+          <span class="ex-tag">Time Series</span>
+          <h3>Forecasting Benchmark</h3>
+          <p>Compare forecasting models using consistent metrics.</p>
+          <span class="ex-link">View experiment →</span>
+        </div>
+      </a>
+    </div>
+
+    <div class="ex-quote">“Good experiments turn ideas into evidence.”</div>
+  </section>
+</div>
+
+<script>
+document.querySelectorAll(".ex-home").forEach(page => {
+  const buttons = page.querySelectorAll(".ex-filters button");
+  const cards = page.querySelectorAll(".ex-card");
+  buttons.forEach(button => {
+    button.addEventListener("click", () => {
+      const topic = button.dataset.filter;
+      buttons.forEach(item =>
+        item.setAttribute("aria-pressed", String(item === button)));
+      cards.forEach(card => {
+        card.hidden = topic !== "all" && card.dataset.topic !== topic;
+      });
+    });
+  });
+});
+</script>
+```

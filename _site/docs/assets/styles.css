@@ -1,0 +1,106 @@
+/* Everbloom homepage */
+.eb-hero {
+  min-height: 380px;
+  display: flex;
+  align-items: center;
+  padding: clamp(2rem, 6vw, 6rem);
+  color: #fff;
+  background:
+    linear-gradient(90deg, rgba(10, 35, 24, .94),
+      rgba(10, 35, 24, .65) 48%, rgba(10, 35, 24, .08)),
+    url("everbloom-hero.png") center / cover;
+  border-radius: 0 0 24px 24px;
+}
+
+.eb-hero-content {
+  max-width: 580px;
+}
+
+.eb-hero h1 {
+  color: #fff;
+  font-size: clamp(3rem, 7vw, 6rem);
+  font-weight: 700;
+  letter-spacing: -.05em;
+  border: 0;
+  margin: 0 0 .5rem;
+}
+
+.eb-hero p {
+  font-size: 1.15rem;
+  line-height: 1.6;
+}
+
+.eb-button {
+  display: inline-block;
+  padding: .8rem 1.4rem;
+  border-radius: 10px;
+  background: #d9efb8;
+  color: #173b29;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.eb-button:hover {
+  background: #c5e59b;
+  color: #173b29;
+}
+
+.eb-section {
+  max-width: 1450px;
+  margin: 3rem auto 2rem;
+  padding: 0 clamp(1rem, 3vw, 3rem);
+}
+
+.eb-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.eb-card {
+  padding: 1.5rem;
+  border: 1px solid rgba(30, 60, 40, .1);
+  border-radius: 18px;
+  color: #263b31;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.eb-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(25, 55, 35, .1);
+}
+
+.eb-card h3 {
+  font-size: 1.25rem;
+  margin: .5rem 0;
+}
+
+.eb-card a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.eb-notebooks { background: #e3efdf; }
+.eb-experiments { background: #e0edf8; }
+.eb-projects { background: #f8e8d7; }
+.eb-papers { background: #eee5f8; }
+.eb-articles { background: #f8efcf; }
+
+.eb-quote {
+  margin: 2rem auto;
+  padding: 1.5rem;
+  text-align: center;
+  background: #eef3e9;
+  border-radius: 16px;
+  color: #294634;
+}
+
+@media (max-width: 1000px) {
+  .eb-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .eb-grid { grid-template-columns: 1fr; }
+  .eb-hero { min-height: 320px; }
+}
