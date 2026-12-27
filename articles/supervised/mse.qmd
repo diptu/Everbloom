@@ -1,0 +1,50 @@
+---
+title: "Mean Squared Error"
+description: "Mean Squared Error in NumPy."
+date: 2026-12-27
+categories: [loss, NumPy]
+---
+
+**Mean Squared Error (MSE):** is a metric used to measure how well a model's predictions match the actual values.
+It calculates the average of the squared differences between predicted and actual values.
+
+## Formula
+
+The formula for the mean squared error is:
+
+$$\text{Mean Squared Error} = \frac{1}{n} \sum_{i=1}^{n} (Y_i - \hat{Y}_i)^2$$
+
+Where:
+
+- $n$ is the number of observations in the dataset.
+- $Y_i$ is the actual value of the $i\text{th}$ observation.
+- $\hat{Y}_i$ is the predicted value of the $i\text{th}$ observation.
+
+## Example
+
+Suppose we have a dataset consisting of the actual and predicted values for a regression problem:
+
+- **Actual Values:** $[10, 20, 30, 40, 50]$
+- **Predicted Values:** $[12, 18, 32, 38, 48]$
+
+### Solution
+
+To calculate MSE, we first compute the squared differences between each actual and predicted value:
+
+$$\text{Squared Differences} = \left[(10 - 12)^2,\; (20 - 18)^2,\; (30 - 32)^2,\; (40 - 38)^2,\; (50 - 48)^2\right] = [4, 4, 4, 4, 4]$$
+
+Next, we take the average of these squared differences to obtain the MSE:
+
+$$
+\begin{aligned}
+\text{MSE} &= \frac{4 + 4 + 4 + 4 + 4}{5} \\
+&= \frac{20}{5} \\
+&= 4
+\end{aligned}
+$$
+
+Therefore, the MSE for this regression model is $4$.
+
+```python
+{{< include /src/everbloom/deep_learning/ann/numpy/layers/mse.py >}}
+```
