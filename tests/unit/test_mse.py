@@ -1,5 +1,5 @@
 import numpy as np
-from everbloom.deep_learning.ann.numpy.layers.mse import mean_squared_error
+from everbloom.deep_learning.ann.numpy.losses.mse import mean_squared_error
 
 
 def test_mean_squared_error() -> None:

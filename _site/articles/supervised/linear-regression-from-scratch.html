@@ -6,8 +6,8 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="dcterms.date" content="2026-12-25">
-<meta name="description" content="Derive gradient descent and implement it in NumPy.">
+<meta name="dcterms.date" content="2026-12-27">
+<meta name="description" content="Understand Linear Regression and train it with Gradient Descent using NumPy.">
 
 <title>Linear Regression from Scratch – Everbloom</title>
 <style>
@@ -27,6 +27,41 @@ ul.task-list li input[type="checkbox"] {
   width: 0.8em;
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
 </style>
 
@@ -77,6 +112,35 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <link rel="stylesheet" href="../../docs/assets/styles.css">
 </head>
@@ -138,8 +202,22 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#linear-regression" id="toc-linear-regression" class="nav-link active" data-scroll-target="#linear-regression">Linear Regression</a></li>
-  <li><a href="#implementation" id="toc-implementation" class="nav-link" data-scroll-target="#implementation">Implementation</a></li>
+  <li><a href="#what-is-linear-regression" id="toc-what-is-linear-regression" class="nav-link active" data-scroll-target="#what-is-linear-regression">What Is Linear Regression?</a></li>
+  <li><a href="#measure-the-error" id="toc-measure-the-error" class="nav-link" data-scroll-target="#measure-the-error">Measure the Error</a></li>
+  <li><a href="#train-with-gradient-descent" id="toc-train-with-gradient-descent" class="nav-link" data-scroll-target="#train-with-gradient-descent">Train with Gradient Descent</a>
+  <ul class="collapse">
+  <li><a href="#calculate-the-gradients" id="toc-calculate-the-gradients" class="nav-link" data-scroll-target="#calculate-the-gradients">Calculate the gradients</a></li>
+  <li><a href="#update-the-parameters" id="toc-update-the-parameters" class="nav-link" data-scroll-target="#update-the-parameters">Update the parameters</a></li>
+  <li><a href="#repeat" id="toc-repeat" class="nav-link" data-scroll-target="#repeat">Repeat</a></li>
+  </ul></li>
+  <li><a href="#implement-linear-regression-with-numpy" id="toc-implement-linear-regression-with-numpy" class="nav-link" data-scroll-target="#implement-linear-regression-with-numpy">Implement Linear Regression with NumPy</a>
+  <ul class="collapse">
+  <li><a href="#prepare-the-data" id="toc-prepare-the-data" class="nav-link" data-scroll-target="#prepare-the-data">Prepare the data</a></li>
+  <li><a href="#initialize-the-parameters" id="toc-initialize-the-parameters" class="nav-link" data-scroll-target="#initialize-the-parameters">Initialize the parameters</a></li>
+  <li><a href="#implement-gradient-descent" id="toc-implement-gradient-descent" class="nav-link" data-scroll-target="#implement-gradient-descent">Implement Gradient Descent</a></li>
+  <li><a href="#make-a-prediction" id="toc-make-a-prediction" class="nav-link" data-scroll-target="#make-a-prediction">Make a prediction</a></li>
+  </ul></li>
+  <li><a href="#the-bigger-picture" id="toc-the-bigger-picture" class="nav-link" data-scroll-target="#the-bigger-picture">5. The Bigger Picture</a></li>
   </ul>
 </nav>
     </div>
@@ -157,7 +235,7 @@ ul.task-list li input[type="checkbox"] {
 
 <div>
   <div class="description">
-    Derive gradient descent and implement it in NumPy.
+    Understand Linear Regression and train it with Gradient Descent using NumPy.
   </div>
 </div>
 
@@ -168,7 +246,7 @@ ul.task-list li input[type="checkbox"] {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">December 25, 2026</p>
+      <p class="date">2026-12-27</p>
     </div>
   </div>
   
@@ -180,13 +258,136 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<section id="linear-regression" class="level2">
-<h2 class="anchored" data-anchor-id="linear-regression">Linear Regression</h2>
-<p>Start with a linear model and derive the loss function.</p>
+<section id="what-is-linear-regression" class="level2">
+<h2 class="anchored" data-anchor-id="what-is-linear-regression">What Is Linear Regression?</h2>
+<p>Linear Regression is a supervised learning algorithm that learns the relationship between input features and a continuous target.</p>
+<p>For a single feature, the model is:</p>
+<p><span class="math display">\[
+\hat{y} = wx + b
+\]</span></p>
+<ul>
+<li><span class="math inline">\(w\)</span> is the weight (slope).</li>
+<li><span class="math inline">\(b\)</span> is the bias (intercept).</li>
+<li><span class="math inline">\(\hat{y}\)</span> is the predicted value.</li>
+</ul>
+<p>The goal is to find values of <span class="math inline">\(w\)</span> and <span class="math inline">\(b\)</span> that make predictions as close as possible to the actual targets.</p>
 </section>
-<section id="implementation" class="level2">
-<h2 class="anchored" data-anchor-id="implementation">Implementation</h2>
-<p>Add executable Python cells here.</p>
+<section id="measure-the-error" class="level2">
+<h2 class="anchored" data-anchor-id="measure-the-error">Measure the Error</h2>
+<p>We use Mean Squared Error (MSE) to measure prediction error. Letting <span class="math inline">\(\hat{y}_i = wx_i + b\)</span> and including a factor of <span class="math inline">\(\frac{1}{2}\)</span> for convenient differentiation, the cost function is:</p>
+<p><span class="math display">\[
+J(w,b)=\frac{1}{2n}\sum_{i=1}^{n}
+\left(y_i-(wx_i+b)\right)^2
+\]</span></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../../assets/mse.jpeg" class="img-fluid figure-img"></p>
+<figcaption>figure: GMSE</figcaption>
+</figure>
+</div>
+<p>The reason for using the squares instead of the absolute value is :</p>
+<ul>
+<li><strong>Computational efficiency:</strong> Squaring errors keeps the equation mathematically easier to work with, especially in later calculations.</li>
+<li><strong>Greater impact on larger errors:</strong> Bigger errors get penalized more heavily (e.g., an error of 2 becomes 4, while 4 becomes 16).</li>
+<li><strong>Better line adjustment:</strong> Larger errors have more influence on moving the best-fit line in the right direction.</li>
+<li><strong>Limitation:</strong> Squared errors are sensitive to outliers, so a few unusually large errors can skew the results.</li>
+</ul>
+<p>Here, <span class="math inline">\(n\)</span> is the number of training examples. Minimizing <span class="math inline">\(J(w,b)\)</span> yields a better-fitting line.</p>
+</section>
+<section id="train-with-gradient-descent" class="level2">
+<h2 class="anchored" data-anchor-id="train-with-gradient-descent">Train with Gradient Descent</h2>
+<p>Gradient Descent minimizes the cost by repeatedly adjusting the model’s parameters in the direction that reduces error.</p>
+<section id="calculate-the-gradients" class="level3">
+<h3 class="anchored" data-anchor-id="calculate-the-gradients">Calculate the gradients</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../../assets/gredient_cal.jpeg" class="img-fluid figure-img"></p>
+<figcaption>figure: Gradient Calculation</figcaption>
+</figure>
+</div>
+</section>
+<section id="update-the-parameters" class="level3">
+<h3 class="anchored" data-anchor-id="update-the-parameters">Update the parameters</h3>
+<p>Move each parameter in the opposite direction of its gradient:</p>
+<p><span class="math display">\[
+w \leftarrow w-\alpha\frac{\partial J}{\partial w}
+\]</span></p>
+<p><span class="math display">\[
+b \leftarrow b-\alpha\frac{\partial J}{\partial b}
+\]</span></p>
+<p><span class="math inline">\(\alpha\)</span> is the <strong>learning rate</strong>, which controls the size of each update.</p>
+</section>
+<section id="repeat" class="level3">
+<h3 class="anchored" data-anchor-id="repeat">Repeat</h3>
+<p>The training loop follows the same steps:</p>
+<ol type="1">
+<li>Make predictions.</li>
+<li>Calculate the cost.</li>
+<li>Compute the gradients.</li>
+<li>Update the parameters.</li>
+</ol>
+<p>Repeat until the cost converges or the maximum number of iterations is reached. A learning rate that is too large can cause the updates to overshoot; one that is too small can make training slow.</p>
+</section>
+</section>
+<section id="implement-linear-regression-with-numpy" class="level2">
+<h2 class="anchored" data-anchor-id="implement-linear-regression-with-numpy">Implement Linear Regression with NumPy</h2>
+<p>We’ll implement the algorithm ourselves rather than using a machine learning library.</p>
+<p>To test our algorithom we will use <a href="https://www.kaggle.com/datasets/saurabhshahane/seoul-bike-sharing-demand-prediction/data">Seoul Bike Sharing Demand Prediction</a></p>
+<section id="prepare-the-data" class="level3">
+<h3 class="anchored" data-anchor-id="prepare-the-data">Prepare the data</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Example training data</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> np.array([<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">5</span>], dtype<span class="op">=</span><span class="bu">float</span>)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> np.array([<span class="dv">3</span>, <span class="dv">5</span>, <span class="dv">7</span>, <span class="dv">9</span>, <span class="dv">11</span>], dtype<span class="op">=</span><span class="bu">float</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>n <span class="op">=</span> <span class="bu">len</span>(X)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="initialize-the-parameters" class="level3">
+<h3 class="anchored" data-anchor-id="initialize-the-parameters">Initialize the parameters</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>weight <span class="op">=</span> <span class="fl">0.0</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>bias <span class="op">=</span> <span class="fl">0.0</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>learning_rate <span class="op">=</span> <span class="fl">0.01</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>epochs <span class="op">=</span> <span class="dv">1000</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="implement-gradient-descent" class="level3">
+<h3 class="anchored" data-anchor-id="implement-gradient-descent">Implement Gradient Descent</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> epoch <span class="kw">in</span> <span class="bu">range</span>(epochs):</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 1. Predictions</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    y_pred <span class="op">=</span> weight <span class="op">*</span> X <span class="op">+</span> bias</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 2. Cost (Mean Squared Error with a 1/2 factor)</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    error <span class="op">=</span> y_pred <span class="op">-</span> y</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    cost <span class="op">=</span> np.mean(error <span class="op">**</span> <span class="dv">2</span>) <span class="op">/</span> <span class="dv">2</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 3. Gradients</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    dw <span class="op">=</span> np.mean(error <span class="op">*</span> X)</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    db <span class="op">=</span> np.mean(error)</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 4. Update parameters</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>    weight <span class="op">-=</span> learning_rate <span class="op">*</span> dw</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>    bias <span class="op">-=</span> learning_rate <span class="op">*</span> db</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Weight:"</span>, weight)</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Bias:"</span>, bias)</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Final cost:"</span>, cost)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="make-a-prediction" class="level3">
+<h3 class="anchored" data-anchor-id="make-a-prediction">Make a prediction</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>new_x <span class="op">=</span> <span class="dv">6</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>prediction <span class="op">=</span> weight <span class="op">*</span> new_x <span class="op">+</span> bias</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Prediction:"</span>, prediction)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The model should learn a weight close to <code>2</code> and a bias close to <code>1</code>, so the prediction for <code>6</code> should be close to <code>13</code>.</p>
+</section>
+</section>
+<section id="the-bigger-picture" class="level2">
+<h2 class="anchored" data-anchor-id="the-bigger-picture">5. The Bigger Picture</h2>
+<p>Gradient Descent is not specific to Linear Regression. It is a general optimization approach used across many machine learning models.</p>
+<p>The model-specific parts may change—such as the prediction function, cost function, and gradients—but the optimization loop remains:</p>
+<p><strong>Calculate predictions → Measure cost → Compute gradients → Update parameters → Repeat.</strong></p>
+<p>We’ll reuse this approach when implementing other models from scratch.</p>
 
 
 </section>

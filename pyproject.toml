@@ -4,12 +4,15 @@ version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
 authors = [
-    { name = "dip", email = "diptunazmulalam@gmail.com" }
+    { name = "diptu", email = "diptunazmulalam@gmail.com" }
 ]
 requires-python = ">=3.11"
 dependencies = [
     "jupyter>=1.1.1",
+    "kagglehub>=1.0.4",
     "numpy>=2.4.6",
+    "pandas>=3.1.2",
+    "torchvision>=0.29.2",
 ]
 
 [build-system]

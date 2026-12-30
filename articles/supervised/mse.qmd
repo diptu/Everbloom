@@ -46,5 +46,5 @@ $$
 Therefore, the MSE for this regression model is $4$.
 
 ```python
-{{< include /src/everbloom/deep_learning/ann/numpy/layers/mse.py >}}
+{{< include /src/everbloom/deep_learning/ann/numpy/losses/mse.py >}}
 ```

@@ -6,11 +6,152 @@ date: 2026-12-25
 categories: [Supervised Learning, NumPy]
 ---
 
-## Linear Regression
+---
+title: "Linear Regression from Scratch"
+description: "Understand Linear Regression and train it with Gradient Descent using NumPy."
+date: 2026-12-27
+categories: [Supervised Learning, NumPy]
+format: html
+---
 
+##  What Is Linear Regression?
 
-Start with a linear model and derive the loss function.
+Linear Regression is a supervised learning algorithm that learns the relationship between input features and a continuous target.
 
-## Implementation
+For a single feature, the model is:
 
-Add executable Python cells here.
+$$
+\hat{y} = wx + b
+$$
+
+- $w$ is the weight (slope).
+- $b$ is the bias (intercept).
+- $\hat{y}$ is the predicted value.
+
+The goal is to find values of $w$ and $b$ that make predictions as close as possible to the actual targets.
+
+##  Measure the Error
+
+We use Mean Squared Error (MSE) to measure prediction error. Letting $\hat{y}_i = wx_i + b$ and including a factor of $\frac{1}{2}$ for convenient differentiation, the cost function is:
+
+$$
+J(w,b)=\frac{1}{2n}\sum_{i=1}^{n}
+\left(y_i-(wx_i+b)\right)^2
+$$
+
+![figure: GMSE](../../assets/mse.jpeg)
+
+The reason for using the squares instead of the absolute value is :
+
+- **Computational efficiency:** Squaring errors keeps the equation mathematically easier to work with, especially in later calculations.
+- **Greater impact on larger errors:** Bigger errors get penalized more heavily (e.g., an error of 2 becomes 4, while 4 becomes 16).
+- **Better line adjustment:** Larger errors have more influence on moving the best-fit line in the right direction.
+- **Limitation:** Squared errors are sensitive to outliers, so a few unusually large errors can skew the results.
+
+Here, $n$ is the number of training examples. Minimizing $J(w,b)$ yields a better-fitting line.
+
+##  Train with Gradient Descent
+
+Gradient Descent minimizes the cost by repeatedly adjusting the model's parameters in the direction that reduces error.
+
+### Calculate the gradients
+
+![figure: Gradient Calculation](../../assets/gredient_cal.jpeg)
+
+### Update the parameters
+
+Move each parameter in the opposite direction of its gradient:
+
+$$
+w \leftarrow w-\alpha\frac{\partial J}{\partial w}
+$$
+
+$$
+b \leftarrow b-\alpha\frac{\partial J}{\partial b}
+$$
+
+$\alpha$ is the **learning rate**, which controls the size of each update.
+
+### Repeat
+
+The training loop follows the same steps:
+
+1. Make predictions.
+2. Calculate the cost.
+3. Compute the gradients.
+4. Update the parameters.
+
+Repeat until the cost converges or the maximum number of iterations is reached. A learning rate that is too large can cause the updates to overshoot; one that is too small can make training slow.
+
+## Implement Linear Regression with NumPy
+
+We'll implement the algorithm ourselves rather than using a machine learning library.
+
+To test our algorithom we will use [Seoul Bike Sharing Demand Prediction](https://www.kaggle.com/datasets/saurabhshahane/seoul-bike-sharing-demand-prediction/data)
+
+### Prepare the data
+
+```python
+import numpy as np
+
+# Example training data
+X = np.array([1, 2, 3, 4, 5], dtype=float)
+y = np.array([3, 5, 7, 9, 11], dtype=float)
+
+n = len(X)
+```
+
+### Initialize the parameters
+
+```python
+weight = 0.0
+bias = 0.0
+
+learning_rate = 0.01
+epochs = 1000
+```
+
+### Implement Gradient Descent
+
+```python
+for epoch in range(epochs):
+    # 1. Predictions
+    y_pred = weight * X + bias
+
+    # 2. Cost (Mean Squared Error with a 1/2 factor)
+    error = y_pred - y
+    cost = np.mean(error ** 2) / 2
+
+    # 3. Gradients
+    dw = np.mean(error * X)
+    db = np.mean(error)
+
+    # 4. Update parameters
+    weight -= learning_rate * dw
+    bias -= learning_rate * db
+
+print("Weight:", weight)
+print("Bias:", bias)
+print("Final cost:", cost)
+```
+
+### Make a prediction
+
+```python
+new_x = 6
+prediction = weight * new_x + bias
+
+print("Prediction:", prediction)
+```
+
+The model should learn a weight close to `2` and a bias close to `1`, so the prediction for `6` should be close to `13`.
+
+## 5. The Bigger Picture
+
+Gradient Descent is not specific to Linear Regression. It is a general optimization approach used across many machine learning models.
+
+The model-specific parts may change—such as the prediction function, cost function, and gradients—but the optimization loop remains:
+
+**Calculate predictions → Measure cost → Compute gradients → Update parameters → Repeat.**
+
+We'll reuse this approach when implementing other models from scratch.
