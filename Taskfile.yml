@@ -6,41 +6,26 @@ version: '3'
 
 vars:
   PROJECT_NAME: everbloom
-  PYTHON_VERSION: '3.11'
+  PYTHON_VERSION: '3.12'
   SRC_DIR: src/everbloom
   TEST_DIR: tests
+  ADAPTER_DIR: adapters
   DATA_DIR: data
   EXPERIMENT_DIR: experiments
-  PROJECT_DIR: projects
-  NOTEBOOK_DIR: notebooks
   ARTICLE_DIR: articles
-  PAPER_DIR: papers
+  ASSET_DIR: assets
 
   # Quality thresholds
-  # COVERAGE_MIN: '85'
-  # for now, we set the minimum coverage to 0 to avoid failing the CI pipeline due to low coverage.
   COVERAGE_MIN: '0'
 
-
   # Configurable experiment target
-  EXPERIMENT: experiments/supervised/linear_regression/run.py
-  CONFIG: experiments/supervised/linear_regression/configs/baseline.yaml
-
-  # Configurable project target
-  PROJECT: projects/house_price_prediction/run.py
-
-  # Configurable data downloader
-  DATA_SCRIPT: scripts/download_data.py
+  EXPERIMENT: experiments/bike_demand/run.py
+  CONFIG: experiments/bike_demand/configs/baseline.yaml
+  BACKEND: numpy
 
   # Python tooling
   UV: uv
   PYTHON: '{{.UV}} run python'
-
-  # Common directories
-  QUALITY_TOOLS:
-    - ruff
-    - mypy
-    - pylint
 
 env:
   PYTHONDONTWRITEBYTECODE: '1'
@@ -82,174 +67,129 @@ tasks:
       - test -f pyproject.toml
 
   scaffold:
-    desc: Create the complete Everbloom directory structure
+    desc: Create the Everbloom library, parity-test, adapter, article, and experiment layout
     cmds:
       - |
         set -eu
 
-        # Source code
+        # Source package (autograd-free NumPy single source of truth)
         mkdir -p \
-          src/everbloom/common \
-          src/everbloom/supervised/linear_regression/numpy \
-          src/everbloom/supervised/linear_regression/keras \
-          src/everbloom/supervised/linear_regression/pytorch \
-          src/everbloom/supervised/logistic_regression \
-          src/everbloom/supervised/decision_tree \
-          src/everbloom/unsupervised/kmeans \
-          src/everbloom/unsupervised/pca \
-          src/everbloom/deep_learning/ann \
-          src/everbloom/deep_learning/cnn \
-          src/everbloom/deep_learning/rnn \
-          src/everbloom/deep_learning/lstm \
-          src/everbloom/deep_learning/transformer
+          src/everbloom/core \
+          src/everbloom/layers \
+          src/everbloom/activations \
+          src/everbloom/losses \
+          src/everbloom/optimizers \
+          src/everbloom/metrics \
+          src/everbloom/models \
+          src/everbloom/engine
 
-        # Notebooks
+        # Tests (numerical gradient checks & PyTorch/Keras parity)
+        mkdir -p tests
+
+        # Framework practice adapters (PyTorch & Keras)
         mkdir -p \
-          notebooks/supervised/linear_regression \
-          notebooks/unsupervised \
-          notebooks/deep_learning
+          adapters/pytorch \
+          adapters/keras
+
+        # Quarto articles
+        mkdir -p articles/supervised
 
         # Experiments
         mkdir -p \
-          experiments/supervised/linear_regression/configs \
-          experiments/supervised/linear_regression/results
+          experiments/bike_demand/configs \
+          experiments/bike_demand/results
 
-        # Projects
-        mkdir -p projects/house_price_prediction
-
-        # Research papers
-        mkdir -p papers/deep_learning/lstm
-
-        # Articles
-        mkdir -p articles/supervised
-
-        # Dataset directories
-        mkdir -p data/raw data/processed
-
-        # Tests
+        # Data & assets
         mkdir -p \
-          tests/unit/supervised/linear_regression \
-          tests/integration \
-          tests/parity
+          data/raw \
+          data/processed \
+          assets
 
-        # Documentation
-        mkdir -p \
-          docs/templates \
-          docs/assets/images
-
-        # GitHub
-        mkdir -p \
-          .github/workflows \
-          .github/ISSUE_TEMPLATE
-
-        # Scripts
-        mkdir -p scripts
-
-        # Python package initialization files
+        # Package __init__.py files
         for dir in \
           src/everbloom \
-          src/everbloom/common \
-          src/everbloom/supervised \
-          src/everbloom/supervised/linear_regression \
-          src/everbloom/supervised/linear_regression/numpy \
-          src/everbloom/supervised/linear_regression/keras \
-          src/everbloom/supervised/linear_regression/pytorch \
-          src/everbloom/supervised/logistic_regression \
-          src/everbloom/supervised/decision_tree \
-          src/everbloom/unsupervised \
-          src/everbloom/unsupervised/kmeans \
-          src/everbloom/unsupervised/pca \
-          src/everbloom/deep_learning \
-          src/everbloom/deep_learning/ann \
-          src/everbloom/deep_learning/cnn \
-          src/everbloom/deep_learning/rnn \
-          src/everbloom/deep_learning/lstm \
-          src/everbloom/deep_learning/transformer
+          src/everbloom/core \
+          src/everbloom/layers \
+          src/everbloom/activations \
+          src/everbloom/losses \
+          src/everbloom/optimizers \
+          src/everbloom/metrics \
+          src/everbloom/models \
+          src/everbloom/engine \
+          adapters \
+          adapters/pytorch \
+          adapters/keras
         do
           touch "$dir/__init__.py"
         done
 
-        # Python implementation files
+        # Core modules
         touch \
-          src/everbloom/common/metrics.py \
-          src/everbloom/common/preprocessing.py \
-          src/everbloom/common/reproducibility.py \
-          src/everbloom/supervised/linear_regression/numpy/model.py \
-          src/everbloom/supervised/linear_regression/keras/model.py \
-          src/everbloom/supervised/linear_regression/pytorch/model.py
+          src/everbloom/core/module.py \
+          src/everbloom/core/initializers.py
 
-        # Notebook entry points
+        # Layer, activation, loss, optimizer, metric, model, and engine stubs
         touch \
-          notebooks/index.qmd \
-          notebooks/supervised/linear_regression/01_math.qmd \
-          notebooks/supervised/linear_regression/02_numpy.qmd \
-          notebooks/supervised/linear_regression/03_framework_comparison.qmd
+          src/everbloom/layers/linear.py \
+          src/everbloom/activations/relu.py \
+          src/everbloom/activations/sigmoid.py \
+          src/everbloom/activations/tanh.py \
+          src/everbloom/activations/softmax.py \
+          src/everbloom/losses/mse.py \
+          src/everbloom/losses/bce.py \
+          src/everbloom/losses/cross_entropy.py \
+          src/everbloom/optimizers/sgd.py \
+          src/everbloom/optimizers/adam.py \
+          src/everbloom/optimizers/rmsprop.py \
+          src/everbloom/metrics/accuracy.py \
+          src/everbloom/metrics/r2.py \
+          src/everbloom/metrics/rmse.py \
+          src/everbloom/models/sequential.py \
+          src/everbloom/models/linear_regression.py \
+          src/everbloom/models/mlp.py \
+          src/everbloom/engine/trainer.py \
+          src/everbloom/engine/dataloader.py
 
-        # Experiment files
+        # Tests
         touch \
-          experiments/index.qmd \
-          experiments/supervised/linear_regression/README.md \
-          experiments/supervised/linear_regression/configs/baseline.yaml \
-          experiments/supervised/linear_regression/run.py \
-          experiments/supervised/linear_regression/results/metrics.csv
+          tests/test_gradcheck.py \
+          tests/test_layers.py \
+          tests/test_losses.py \
+          tests/test_models.py
 
-        # Project files
+        # Framework adapters
         touch \
-          projects/index.qmd \
-          projects/house_price_prediction/README.md \
-          projects/house_price_prediction/run.py \
-          projects/house_price_prediction/report.qmd
+          adapters/pytorch/linear_regression.py \
+          adapters/pytorch/mlp.py \
+          adapters/keras/linear_regression.py \
+          adapters/keras/mlp.py
 
-        # Paper files
+        # Quarto articles
         touch \
-          papers/index.qmd \
-          papers/deep_learning/lstm/notes.qmd \
-          papers/deep_learning/lstm/reproduction.md
+          articles/_quarto.yml \
+          articles/supervised/linear-regression.qmd \
+          articles/supervised/logistic-regression.qmd
 
-        # Article files
+        # Experiments
         touch \
-          articles/index.qmd \
-          articles/supervised/linear-regression-from-scratch.qmd
+          experiments/bike_demand/configs/baseline.yaml \
+          experiments/bike_demand/run.py \
+          experiments/bike_demand/results/metrics.csv
 
         # Data documentation
         touch data/README.md
 
-        # Test files
-        touch \
-          tests/unit/supervised/linear_regression/test_numpy.py \
-          tests/unit/supervised/linear_regression/test_keras.py \
-          tests/unit/supervised/linear_regression/test_pytorch.py \
-          tests/parity/test_linear_regression.py
-
-        # Documentation templates
-        touch \
-          docs/templates/algorithm.qmd \
-          docs/templates/paper-reproduction.md \
-          docs/templates/project.md \
-          docs/assets/styles.css
-
-        # Root documentation and configuration
+        # Root config & docs
         touch \
           README.md \
-          ROADMAP.md \
           LICENSE \
           .pre-commit-config.yaml \
-          .gitignore \
-          _quarto.yml \
-          index.qmd
-
-        # GitHub workflows
-        touch \
-          .github/workflows/ci.yml \
-          .github/workflows/publish.yml
-
-        # Data utilities
-        touch scripts/download_data.py
+          .gitignore
 
         echo "Everbloom directory structure created."
 
   setup:
-    desc: Bootstrap the complete Everbloom development environment
+    desc: Bootstrap Everbloom environment, structure, editable install, and hooks
     cmds:
       - task: init
       - task: scaffold
@@ -310,62 +250,46 @@ tasks:
   # ==========================================================
 
   dev:install:
-    desc: Install development and quality assurance dependencies
+    desc: Install Everbloom in editable mode with dev and quality tools
     cmds:
-      - |
-        uv add --dev \
-          ruff \
-          mypy \
-          pylint \
-          pytest \
-          pytest-cov \
-          pytest-xdist \
-          pre-commit \
-          pyyaml
-      - uv sync
+      - uv pip install --system -e ".[dev]" || uv sync --all-extras --dev
 
   dev:check:
     desc: Verify development tooling
     cmds:
       - uv run ruff --version
       - uv run mypy --version
-      - uv run pylint --version
       - uv run pytest --version
       - uv run pre-commit --version
 
   # ==========================================================
-  # 4. CODE FORMATTING
+  # 4. CODE FORMATTING & QUALITY
   # ==========================================================
 
   format:
-    desc: Format Python source and tests
+    desc: Format Python source, adapters, tests, and experiments
     cmds:
-      - uv run ruff format src tests experiments projects scripts
+      - uv run ruff format {{.SRC_DIR}} {{.ADAPTER_DIR}} {{.TEST_DIR}} {{.EXPERIMENT_DIR}}
 
   format:check:
     desc: Check Python formatting without modifying files
     cmds:
-      - uv run ruff format --check src tests experiments projects scripts
+      - uv run ruff format --check {{.SRC_DIR}} {{.ADAPTER_DIR}} {{.TEST_DIR}} {{.EXPERIMENT_DIR}}
 
   lint:
     desc: Run Ruff lint checks
     cmds:
-      - uv run ruff check src tests experiments projects scripts
+      - uv run ruff check {{.SRC_DIR}} {{.ADAPTER_DIR}} {{.TEST_DIR}} {{.EXPERIMENT_DIR}}
 
   lint:fix:
     desc: Automatically fix supported Ruff violations
     cmds:
-      - uv run ruff check --fix src tests experiments projects scripts
+      - uv run ruff check --fix {{.SRC_DIR}} {{.ADAPTER_DIR}} {{.TEST_DIR}} {{.EXPERIMENT_DIR}}
 
   typecheck:
     desc: Run static type checking with mypy
     cmds:
-      - uv run mypy src
-
-  pylint:
-    desc: Run Pylint on the source package
-    cmds:
-      - uv run pylint src/everbloom
+      - uv run mypy {{.SRC_DIR}}
 
   quality:
     desc: Run all code quality checks
@@ -373,34 +297,28 @@ tasks:
       - task: format:check
       - task: lint
       - task: typecheck
-      - task: pylint
 
   # ==========================================================
-  # 5. TESTING
+  # 5. TESTING & PARITY CHECKS
   # ==========================================================
 
   test:
-    desc: Run the complete test suite
+    desc: Run numerical gradient and framework parity test suite
     cmds:
       - uv run pytest {{.TEST_DIR}} -v
 
-  test:unit:
-    desc: Run unit tests
+  test:gradcheck:
+    desc: Run finite-difference gradient checks on NumPy modules
     cmds:
-      - uv run pytest tests/unit -v
-
-  test:integration:
-    desc: Run integration tests
-    cmds:
-      - uv run pytest tests/integration -v
+      - uv run pytest {{.TEST_DIR}}/test_gradcheck.py -v
 
   test:parity:
-    desc: Run framework parity tests
+    desc: Run layer, loss, and model parity tests against PyTorch/Keras
     cmds:
-      - uv run pytest tests/parity -v
+      - uv run pytest {{.TEST_DIR}}/test_layers.py {{.TEST_DIR}}/test_losses.py {{.TEST_DIR}}/test_models.py -v
 
   test:coverage:
-    desc: Run tests with coverage reporting
+    desc: Run tests with coverage reporting on src/everbloom
     cmds:
       - |
         uv run pytest \
@@ -447,73 +365,46 @@ tasks:
       - quarto check
 
   quarto:preview:
-    desc: Start the Quarto development server
+    desc: Start the Quarto development server for articles/
     deps:
       - quarto:check
     cmds:
-      - quarto preview
+      - quarto preview {{.ARTICLE_DIR}}
 
   quarto:build:
-    desc: Render the complete Quarto website
+    desc: Render Quarto articles
     deps:
       - quarto:check
     cmds:
-      - quarto render
+      - quarto render {{.ARTICLE_DIR}}
 
   quarto:clean:
     desc: Remove Quarto generated artifacts
     cmds:
-      - quarto clean
+      - quarto clean {{.ARTICLE_DIR}}
 
   # ==========================================================
   # 8. EXPERIMENT MANAGEMENT
   # ==========================================================
 
   experiment:
-    desc: Run an ML experiment
+    desc: Run an experiment with a selected backend (numpy|pytorch|keras)
     requires:
       vars: [EXPERIMENT]
     preconditions:
       - sh: test -f "{{.EXPERIMENT}}"
         msg: 'Experiment script does not exist.'
     cmds:
-      - uv run python "{{.EXPERIMENT}}"
+      - uv run python "{{.EXPERIMENT}}" --config "{{.CONFIG}}" --backend "{{.BACKEND}}"
 
-  experiment:linear-regression:
-    desc: Run the baseline linear regression experiment
+  experiment:bike-demand:
+    desc: Run the bike demand experiment
     cmds:
-      - uv run python experiments/supervised/linear_regression/run.py
+      - uv run python experiments/bike_demand/run.py --config experiments/bike_demand/configs/baseline.yaml --backend "{{.BACKEND}}"
 
   # ==========================================================
-  # 9. PROJECT MANAGEMENT
+  # 9. DATA MANAGEMENT
   # ==========================================================
-
-  project:
-    desc: Run an ML project
-    requires:
-      vars: [PROJECT]
-    preconditions:
-      - sh: test -f "{{.PROJECT}}"
-        msg: 'Project script does not exist.'
-    cmds:
-      - uv run python "{{.PROJECT}}"
-
-  project:house-price:
-    desc: Run the house price prediction project
-    cmds:
-      - uv run python projects/house_price_prediction/run.py
-
-  # ==========================================================
-  # 10. DATA MANAGEMENT
-  # ==========================================================
-
-  data:download:
-    desc: Execute the dataset downloader
-    preconditions:
-      - sh: test -f "{{.DATA_SCRIPT}}"
-        msg: 'Dataset download script does not exist.'
-    cmds:
-      - uv run python "{{.DATA_SCRIPT}}"
 
   data:tree:
     desc: Display the dataset directory structure
@@ -521,7 +412,7 @@ tasks:
       - tree -L 3 {{.DATA_DIR}}
 
   # ==========================================================
-  # 11. REPRODUCIBILITY
+  # 10. REPRODUCIBILITY
   # ==========================================================
 
   reproducibility:
@@ -530,25 +421,20 @@ tasks:
       - uv run python -c "import random; import numpy as np; random.seed(42); np.random.seed(42); print('Seed initialization successful.')"
 
   # ==========================================================
-  # 12. CI/CD
+  # 11. CI/CD & MAINTENANCE
   # ==========================================================
 
   ci:
-    desc: Execute the complete local CI pipeline
+    desc: Execute the local CI pipeline
     cmds:
-      - task: sync
       - task: quality
-      # - task: test:coverage
+      - task: test
 
   pre-publish:
-    desc: Validate project before publishing documentation
+    desc: Validate code, parity tests, and Quarto articles
     cmds:
       - task: ci
       - task: quarto:build
-
-  # ==========================================================
-  # 13. MAINTENANCE
-  # ==========================================================
 
   clean:
     desc: Remove generated Python and test artifacts
@@ -579,15 +465,11 @@ tasks:
       - task: clean
       - task: quarto:clean
 
-  # ==========================================================
-  # 14. PROJECT INFORMATION
-  # ==========================================================
-
   info:
     desc: Display project environment information
     cmds:
       - echo "=================================="
-      - echo " EVERBLOOM — ML LEARNING PLATFORM"
+      - echo " EVERBLOOM — NUMPY ML LIBRARY"
       - echo "=================================="
       - echo "Python:"
       - uv run python --version

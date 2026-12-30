@@ -35,7 +35,7 @@ Course completion and repository implementation are tracked separately.
 - [ ] Rebuild the network in Keras and PyTorch.
 - [ ] Compare initialization, regularization, and optimization methods.
 - [ ] Publish a Quarto walkthrough with interactive learning curves.
-      
+
 ### CS231N — Deep Learning for Computer Vision
 - [ ] Complete coursework.
 - [ ] Implement an MLP and backpropagation.
@@ -209,3 +209,52 @@ Use small datasets and models when hardware limits require it.
 - [ ] Run a house-price prediction experiment.
 - [ ] Publish the first interactive walkthrough and article.
 - [ ] Begin CS224R alongside the next implementation.
+
+
+## Project Structure
+
+```text
+your-repo/
+├── pyproject.toml              # uv / pip editable install config
+├── Taskfile.yml                # automate test, lint, quarto render
+├── src/
+│   └── everbloom/                 # <--- SINGLE SOURCE OF TRUTH (Pure NumPy)
+│       ├── __init__.py
+│       ├── core/               # Base interfaces (Module, Parameter, Tensor)
+│       │   ├── module.py
+│       │   └── initializers.py
+│       ├── layers/             # Reusable layers (linear, dense, conv, rnn)
+│       ├── activations/        # relu, sigmoid, tanh, softmax
+│       ├── losses/             # mse, bce, cross_entropy
+│       ├── optimizers/         # sgd, adam, rmsprop
+│       ├── metrics/            # accuracy, r2, rmse
+│       ├── models/             # Composed architectures (Sequential, LinearReg, MLP)
+│       └── engine/             # Training loop (Trainer, DataLoader/Batcher)
+│
+├── tests/                      # pytest: Numerical gradient checks & PyTorch parity
+│   ├── test_layers.py          # Compare ml_lib.layers.Linear vs torch.nn.Linear
+│   ├── test_losses.py
+│   └── test_models.py
+│
+├── adapters/                   # <--- FRAMEWORK PRACTICE (PyTorch & Keras)
+│   ├── pytorch/                # Mirrors src/ml_lib/models/ using torch.nn
+│   │   ├── linear_regression.py
+│   │   └── mlp.py
+│   └── keras/                  # Mirrors src/ml_lib/models/ using keras
+│       ├── linear_regression.py
+│       └── mlp.py
+│
+├── articles/                   # Quarto narrative & math explanations
+│   ├── supervised/
+│   │   ├── linear-regression.qmd   # Imports from ml_lib + adapters/
+│   │   └── logistic-regression.qmd
+│   └── _quarto.yml
+│
+├── experiments/                # Runnable scripts with configs (like your SeoulBikeData)
+│   └── bike_demand/
+│       ├── config.yaml
+│       └── run.py              # CLI flag: --backend numpy|pytorch|keras
+│
+├── data/                       # raw/ and processed/ (gitignored large files)
+└── assets/                     # Images/diagrams used across articles
+```
